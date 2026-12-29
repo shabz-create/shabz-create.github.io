@@ -7,6 +7,7 @@ Personal site of Shahbaaz Ahmad Khan. One plain HTML page, no build step.
 | `index.html` | All the text, styling and scripts |
 | `resume.pdf`, `resume.png` | The resume. Replace both together, and keep the same names |
 | `tower.json` | Parts of the 3D shake tower, from the CAD file |
+| `earthquake-building/` | The earthquake building project: code, CAD, pictures, video and materials |
 | `three.min.js` | three.js r128, the 3D library (MIT licence) |
 
 To change text: open `index.html`, press the pencil, find the words with Ctrl+F, edit them, then press Commit changes.
