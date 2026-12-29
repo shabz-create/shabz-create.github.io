@@ -44,10 +44,10 @@ header{position:sticky;top:0;z-index:5;background:var(--rock);color:#fff;padding
 header .in{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px}
 header a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
 header a:hover{text-decoration:underline;text-underline-offset:5px}
-.logo svg{width:22px;height:22px;margin-right:9px}
-@media(max-width:420px){.logo svg{width:16px;height:16px;margin-right:5px}nav{gap:8px!important}}
-.logo{font-weight:700;font-size:20px;white-space:nowrap}
-nav{display:flex;gap:clamp(11px,2vw,26px);font-size:16px}
+.logo{position:absolute;left:max(10px,env(safe-area-inset-left,0px));bottom:4px;width:48px;height:48px;justify-content:center}
+.logo svg{width:44px;height:44px}
+@media(max-width:420px){nav{gap:8px!important}}
+nav{margin-left:auto;display:flex;gap:clamp(11px,2vw,26px);font-size:16px}
 
 .hero{position:relative;background:linear-gradient(var(--sky),var(--sky2) 75%);overflow:hidden}
 .words{position:relative;z-index:1;padding-top:clamp(32px,4vw,56px)}
@@ -136,7 +136,7 @@ dl{margin:0}dt{font-weight:700}dd{margin:0 0 12px;color:var(--muted)}
 .post p{font-size:19px;max-width:56ch}
 .essay{padding:8px clamp(20px,6vw,72px) 48px}.essay h2{font-size:clamp(40px,6vw,60px)}.essay p{font-size:18px;line-height:1.65;max-width:64ch;margin:18px 0 0}.essay .by{color:var(--muted);font-size:16px;margin-top:8px}
 .post p{margin-top:6px}
-@media(max-width:560px){.post{grid-template-columns:minmax(0,1fr)}header nav{font-size:15px}.logo{font-size:17px}}
+@media(max-width:560px){.post{grid-template-columns:minmax(0,1fr)}header nav{font-size:15px}}
 
 .wall{list-style:none;margin:0;padding:0;display:grid;gap:6px;grid-template-columns:repeat(12,minmax(0,1fr))}
 .wall li{background:var(--sheet);padding:26px 20px;font:900 clamp(24px,2.7vw,34px)/1.1 "Big Shoulders Display",Impact,sans-serif;grid-column:span 7}
@@ -159,7 +159,7 @@ footer{margin-top:clamp(40px,5vw,64px);font-size:15px;color:#c3d0d3;padding-bott
 <body>
 <header>
   <div class="in">
-    <a class="logo" href="#top" aria-label="SAK, Shahbaaz Ahmad Khan, back to top"><svg viewBox="-2050 -2050 4100 4100" aria-hidden="true"><path fill="#ff3347" d="M-90 2030l45-863a95 95 0 0 0-111-98l-859 151 116-320a65 65 0 0 0-20-73l-941-762 212-99a65 65 0 0 0 34-79l-186-572 542 115a65 65 0 0 0 73-38l105-247 423 454a65 65 0 0 0 111-57l-204-1052 327 189a65 65 0 0 0 91-27l332-652 332 652a65 65 0 0 0 91 27l327-189-204 1052a65 65 0 0 0 111 57l423-454 105 247a65 65 0 0 0 73 38l542-115-186 572a65 65 0 0 0 34 79l212 99-941 762a65 65 0 0 0-20 73l116 320-859-151a95 95 0 0 0-111 98l45 863z"/></svg>SAK</a>
+    <a class="logo" href="#top" aria-label="Shahbaaz Ahmad Khan, back to top"><svg viewBox="-2050 -2050 4100 4100" aria-hidden="true"><path fill="#ff3347" d="M-90 2030l45-863a95 95 0 0 0-111-98l-859 151 116-320a65 65 0 0 0-20-73l-941-762 212-99a65 65 0 0 0 34-79l-186-572 542 115a65 65 0 0 0 73-38l105-247 423 454a65 65 0 0 0 111-57l-204-1052 327 189a65 65 0 0 0 91-27l332-652 332 652a65 65 0 0 0 91 27l327-189-204 1052a65 65 0 0 0 111 57l423-454 105 247a65 65 0 0 0 73 38l542-115-186 572a65 65 0 0 0 34 79l212 99-941 762a65 65 0 0 0-20 73l116 320-859-151a95 95 0 0 0-111 98l45 863z"/></svg></a>
     <nav>
       <a href="#projects">Projects</a>
       <a href="#writing">Writing</a>
