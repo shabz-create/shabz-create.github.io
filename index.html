@@ -122,16 +122,9 @@ nav{margin-left:auto;display:flex;gap:clamp(11px,2vw,26px);font-size:16px}
 #view:not(.has3d) .pit,#view:not(.has3d) .turn{display:none}
 .proj{padding:8px 18px 28px}.proj h3{margin:26px 0 12px}
 .proj>p{max-width:66ch}
-.shots{display:grid;gap:22px;grid-template-columns:repeat(2,minmax(0,1fr))}
-.shots figure{margin:0}.shots .full{grid-column:1/-1}
-.shots img,.shots video{display:block;width:100%;height:auto;border-radius:4px;border:1px solid var(--sheetline);background:#fbfbfb}
-.shots video{aspect-ratio:16/9}
-.shots .cad{aspect-ratio:2/1;object-fit:contain}
-.shots a:focus-visible{outline:3px solid var(--link);outline-offset:3px;display:block}
-.shots figcaption{margin-top:8px;font-size:16px;color:var(--muted)}
 .facts{display:grid;grid-template-columns:max-content minmax(0,1fr)}
 .facts dt,.facts dd{margin:0;padding:10px 24px 10px 0;border-top:1px solid var(--sheetline)}
-@media(max-width:700px){.shots{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:minmax(0,1fr)}.facts dt{padding-bottom:0}.facts dd{border:0;padding-top:0}}
+@media(max-width:700px){.facts{grid-template-columns:minmax(0,1fr)}.facts dt{padding-bottom:0}.facts dd{border:0;padding-top:0}}
 .proj .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .small{font-size:15px;color:var(--muted)}
 .wide h3{font-size:42px}
@@ -259,7 +252,7 @@ footer{margin-top:clamp(40px,5vw,64px);font-size:15px;color:#c3d0d3;padding-bott
         <h3>Earthquake-stabilizing building</h3>
         <p>A model tower on a shake table, designed to test how much a small swinging mass cuts the sway. It’s at the design stage: the CAD model and a computer simulation are done, and the real tower comes next.</p>
         <ul><li>Structural dynamics</li><li>CAD</li><li>Python</li></ul>
-        <div class="acts"><button class="btn main" id="tower-open" type="button">See the full project</button><a class="btn" href="https://github.com/shabz-create/shabz-create.github.io/tree/main/earthquake-building">View on GitHub</a></div>
+        <div class="acts"><button class="btn main" id="tower-open" type="button">See the full project</button><a class="btn" href="https://github.com/shabz-create/shabz-create.github.io/tree/main/earthquake-building" target="_blank" rel="noopener">View on GitHub</a></div>
         <details><summary>See the plan</summary><dl><dt>Problem</dt><dd>Buildings sway most when the ground shakes at their natural frequency. A mass tuned to that frequency swings out of step and pulls against the sway.</dd><dt>Design</dt><dd>Four floors on bendy plastic strips, a shake table that rolls on rubber balls, five washers on a 70 mm string, and a phone on top to record the motion.</dd><dt>Next</dt><dd>Build it, then measure the sway with the washers swinging and taped still.</dd></dl></details>
       </div>
     </article>
@@ -286,8 +279,8 @@ footer{margin-top:clamp(40px,5vw,64px);font-size:15px;color:#c3d0d3;padding-bott
   <p class="sub">Open to internships, research and interesting collaborations.</p>
   <div class="btns">
     <a class="btn main" href="mailto:k.shahbaaz2022@gmail.com">k.shahbaaz2022@gmail.com</a>
-    <a class="btn" href="https://github.com/shabz-create">GitHub</a>
-    <a class="btn" href="https://www.linkedin.com/in/shahbaaz-ahmad-khan-7b2455381">LinkedIn</a>
+    <a class="btn" href="https://github.com/shabz-create" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="https://www.linkedin.com/in/shahbaaz-ahmad-khan-7b2455381" target="_blank" rel="noopener">LinkedIn</a>
     <button class="btn" id="cvopen" type="button">Résumé</button>
   </div>
   <footer>© 2026 Shahbaaz Ahmad Khan</footer>
@@ -318,21 +311,14 @@ footer{margin-top:clamp(40px,5vw,64px);font-size:15px;color:#c3d0d3;padding-bott
   <div class="proj">
     <h3>How it works</h3>
     <p>A tower acts like a spring, so it has one rate it likes to sway at. Shaking at that rate makes the sway build up. A weight on a string has its own rate too, set by the length of the string. Match the two, and the weight swings out of step with the tower and pulls against the sway.</p>
-    <h3>Pictures and video</h3>
-    <div class="shots">
-      <figure class="full"><video controls playsinline preload="none" poster="earthquake-building/video/poster.jpg" src="earthquake-building/video/shake_tower_explained.mp4"></video><figcaption>The idea and the build in 3 minutes, with captions. The voice is AI.</figcaption></figure>
-      <figure class="full"><a href="earthquake-building/cad/shake_tower.png"><img class="cad" loading="lazy" width="1280" height="960" src="earthquake-building/cad/shake_tower.png" alt="CAD model of the four-floor tower on its shake table, from an angle and from the side"></a><figcaption>The CAD model, with a phone on top to record the motion and washers hanging below it.</figcaption></figure>
-      <figure><a href="earthquake-building/sway.png"><img loading="lazy" width="1440" height="704" src="earthquake-building/sway.png" alt="Graph of sway over 20 seconds. The largest sway is about 3.9 cm without the damper and 2.6 cm with it"></a><figcaption>One simulated earthquake, with and without the swinging weight.</figcaption></figure>
-      <figure><a href="earthquake-building/tuning.png"><img loading="lazy" width="1440" height="704" src="earthquake-building/tuning.png" alt="Graph of sway against damper tuning. Sway is lowest when the damper frequency is 0.92 of the tower frequency"></a><figcaption>The weight has to be tuned. Too fast or too slow and it does much less.</figcaption></figure>
-    </div>
     <h3>Details</h3>
-    <dl class="facts"><dt>Stage</dt><dd>Simulation and CAD done. The real tower isn’t built yet.</dd><dt>Tower</dt><dd>60 cm tall, with four foam board floors on bendy polystyrene strips</dd><dt>Shake table</dt><dd>Two plywood sheets with rubber balls between them, moving 2 mm each way</dd><dt>Swinging weight</dt><dd>Five M10 washers, about 18 g, on a 70 to 75 mm string</dd><dt>Simulated result</dt><dd>32% less peak sway on average over ten made-up earthquakes, from 22% to 48%</dd><dt>Tools</dt><dd>Python, NumPy, Matplotlib, CAD</dd><dt>Credit</dt><dd>Code, CAD model and video made with Claude (AI)</dd></dl>
-    <div class="acts"><a class="btn main" href="https://github.com/shabz-create/shabz-create.github.io/tree/main/earthquake-building">Code and files on GitHub</a><a class="btn" href="https://github.com/shabz-create/shabz-create.github.io/blob/main/earthquake-building/materials.md">Materials list</a><a class="btn" href="earthquake-building/cad/earthquake_shake_tower.step" download>Download the CAD file</a></div>
+    <dl class="facts"><dt>Stage</dt><dd>Simulation and CAD done. The real tower isn’t built yet.</dd><dt>Tower</dt><dd>60 cm tall, with four foam board floors on bendy polystyrene strips</dd><dt>Shake table</dt><dd>Two plywood sheets with rubber balls between them, moving 2 mm each way</dd><dt>Swinging weight</dt><dd>Five M10 washers, about 18 g, on a 70 to 75 mm string</dd><dt>Simulated result</dt><dd>32% less peak sway on average over ten made-up earthquakes, from 22% to 48%</dd><dt>Tools</dt><dd>Python, NumPy, Matplotlib, CAD</dd><dt>Credit</dt><dd>Code and CAD model made with Claude (AI)</dd></dl>
+    <div class="acts"><a class="btn main" href="https://github.com/shabz-create/shabz-create.github.io/tree/main/earthquake-building" target="_blank" rel="noopener">Code and files on GitHub</a><a class="btn" href="https://github.com/shabz-create/shabz-create.github.io/blob/main/earthquake-building/materials.md" target="_blank" rel="noopener">Materials list</a><a class="btn" href="earthquake-building/cad/earthquake_shake_tower.step" download target="_blank" rel="noopener">Download the CAD file</a></div>
   </div>
 </dialog>
 
 <dialog id="cv" aria-label="Résumé">
-  <div class="bar"><strong>Résumé</strong><div><a class="btn main" href="resume.pdf" download="Shahbaaz_Khan_Resume.pdf">Download PDF</a><button class="btn" id="cvclose" type="button">Close</button></div></div>
+  <div class="bar"><strong>Résumé</strong><div><a class="btn main" href="resume.pdf" download="Shahbaaz_Khan_Resume.pdf" target="_blank" rel="noopener">Download PDF</a><button class="btn" id="cvclose" type="button">Close</button></div></div>
   <div class="page"><img src="resume.png" width="1445" height="1870" alt="One-page résumé of Shahbaaz Ahmad Khan: education, engineering experience, work experience, leadership, skills and certifications"></div>
 </dialog>
 
@@ -467,11 +453,10 @@ footer{margin-top:clamp(40px,5vw,64px);font-size:15px;color:#c3d0d3;padding-bott
     return v}
 
   // The project view opens even if the 3D model can't load.
-  const pv=g('view'),film=pv.querySelector('video');
+  const pv=g('view');
   g('tower-open').addEventListener('click',()=>{pv.showModal();pv.scrollTop=0});
   g('view-close').addEventListener('click',()=>pv.close());
   pv.addEventListener('click',e=>{if(e.target===pv)pv.close()});
-  pv.addEventListener('close',()=>film.pause());
 
   async function start(){
     const parts=await fetch('tower.json').then(r=>{if(!r.ok)throw Error('tower.json');return r.json()});
