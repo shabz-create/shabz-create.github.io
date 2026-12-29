@@ -61,15 +61,24 @@ nav{display:flex;gap:clamp(11px,2vw,26px);font-size:16px}
 .scene{display:block;height:auto;width:900px;margin:-10px 0 -1px calc(50vw - 640px)}
 @media(min-width:700px){.scene{width:max(100%,1100px);margin:-90px 0 -1px min(0px,calc(100vw - 1100px))}}
 @media(min-width:1300px){.scene{width:100%;margin:0 0 -1px}.words{position:absolute;inset:0 0 auto}.words .in>*{max-width:min(39vw,590px)}}
+@media(min-width:700px) and (max-width:1099px) and (max-height:500px){.scene{width:100%;margin:-30px 0 -1px}}
 .scene text{font:600 24px Barlow,Arial,sans-serif;fill:var(--ink)}
 .dim{stroke:var(--ink);stroke-width:2;fill:none}
 
-.drive{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.3fr);gap:6px 24px;align-items:center;padding:18px 0 22px}
-.drive label{font-weight:700;font-size:19px}
-.drive input{width:100%;height:44px;margin:0;accent-color:var(--btn);cursor:grab}
-.drive input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.drive p{font-size:16px;min-height:3.1em}
-@media(max-width:860px){.drive{grid-template-columns:minmax(0,1fr)}}
+/* truck slider: sits on the bridge deck, script lines the handle up with the truck */
+.bridge{position:relative}
+#load{-webkit-appearance:none;appearance:none;position:absolute;left:0;width:100%;height:44px;margin:0;background:none;cursor:grab;touch-action:pan-y}
+#load:active{cursor:grabbing}
+#load::-webkit-slider-runnable-track{height:44px;background:none}
+#load::-moz-range-track{height:44px;background:none}
+#load::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:5px;border:3px solid #14262d;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M10 8l-6 6 6 6M18 8l6 6-6 6' fill='none' stroke='%23c63a12' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100%}
+#load::-moz-range-thumb{box-sizing:border-box;width:34px;height:34px;border:3px solid #14262d;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M10 8l-6 6 6 6M18 8l6 6-6 6' fill='none' stroke='%23c63a12' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100%}
+#load:focus{outline:none}
+#load:focus-visible::-webkit-slider-thumb{outline:3px solid var(--ink);outline-offset:3px}
+#load:focus-visible::-moz-range-thumb{outline:3px solid var(--ink);outline-offset:3px}
+.drive{background:var(--sand);padding:14px max(5vw,16px) 4px;font-size:16px;line-height:1.4;min-height:6.6em}
+.drive label{display:block;font-weight:700;font-size:18px}
+@media(min-width:1100px){.drive{position:absolute;left:37%;width:30.5%;top:78%;min-height:0;padding:0;background:none;color:#fff}.drive>*{display:table;background:#14262d;padding:3px 10px}.drive label{font-size:17px}}
 #truck{cursor:grab;touch-action:none}
 /* soil layers: each strip uses the drafting symbol for that material */
 .band{padding-bottom:clamp(48px,6vw,84px)}
@@ -150,7 +159,7 @@ footer{margin-top:clamp(40px,5vw,64px);font-size:15px;color:#c3d0d3;padding-bott
 <body>
 <header>
   <div class="in">
-    <a class="logo" href="#top"><svg viewBox="-2050 -2050 4100 4100" aria-hidden="true"><path fill="#ff3347" d="M-90 2030l45-863a95 95 0 0 0-111-98l-859 151 116-320a65 65 0 0 0-20-73l-941-762 212-99a65 65 0 0 0 34-79l-186-572 542 115a65 65 0 0 0 73-38l105-247 423 454a65 65 0 0 0 111-57l-204-1052 327 189a65 65 0 0 0 91-27l332-652 332 652a65 65 0 0 0 91 27l327-189-204 1052a65 65 0 0 0 111 57l423-454 105 247a65 65 0 0 0 73 38l542-115-186 572a65 65 0 0 0 34 79l212 99-941 762a65 65 0 0 0-20 73l116 320-859-151a95 95 0 0 0-111 98l45 863z"/></svg>Shahbaaz</a>
+    <a class="logo" href="#top" aria-label="SAK, Shahbaaz Ahmad Khan, back to top"><svg viewBox="-2050 -2050 4100 4100" aria-hidden="true"><path fill="#ff3347" d="M-90 2030l45-863a95 95 0 0 0-111-98l-859 151 116-320a65 65 0 0 0-20-73l-941-762 212-99a65 65 0 0 0 34-79l-186-572 542 115a65 65 0 0 0 73-38l105-247 423 454a65 65 0 0 0 111-57l-204-1052 327 189a65 65 0 0 0 91-27l332-652 332 652a65 65 0 0 0 91 27l327-189-204 1052a65 65 0 0 0 111 57l423-454 105 247a65 65 0 0 0 73 38l542-115-186 572a65 65 0 0 0 34 79l212 99-941 762a65 65 0 0 0-20 73l116 320-859-151a95 95 0 0 0-111 98l45 863z"/></svg>SAK</a>
     <nav>
       <a href="#projects">Projects</a>
       <a href="#writing">Writing</a>
@@ -172,6 +181,7 @@ footer{margin-top:clamp(40px,5vw,64px);font-size:15px;color:#c3d0d3;padding-bott
     </div>
   </div></div>
 
+  <div class="bridge">
   <svg class="scene" viewBox="0 0 1600 900" role="img" aria-label="Side view of an orange cable-stayed bridge over a turquoise river, with snowy Rocky Mountains, pines, a few red maples and geese behind it">
     <defs>
       <linearGradient id="gw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--water)"/><stop offset="1" style="stop-color:var(--water2)"/></linearGradient>
@@ -207,13 +217,11 @@ footer{margin-top:clamp(40px,5vw,64px);font-size:15px;color:#c3d0d3;padding-bott
     <path class="dim" d="M1196 130H1262"/><text x="1272" y="138">Pylon</text>
     <path class="dim" d="M1256 862H1300"/><text x="1310" y="870">Piles</text>
   </svg>
-</div>
-
-<section class="band sand" style="padding-bottom:0" aria-label="Bridge load demo"><div class="in drive">
-  <label for="load">Drive the truck across</label>
   <input id="load" type="range" min="60" max="1540" value="910">
-  <p><span id="read" aria-live="polite"></span> Simplified model, sag exaggerated.</p>
-</div></section>
+  <div class="drive"><label for="load">Drag the truck across the bridge</label>
+  <p><span id="read" aria-live="polite"></span> Simplified model, sag exaggerated.</p></div>
+  </div>
+</div>
 
 <section id="projects" class="band sand"><div class="in">
   <div class="layer" aria-hidden="true"><span>Sand, 5 m down</span></div>
@@ -306,7 +314,7 @@ footer{margin-top:clamp(40px,5vw,64px);font-size:15px;color:#c3d0d3;padding-bott
   // Bridge demo. Each span is a simply supported beam with one point load (the truck).
   // Cable tension follows how far its deck anchor drops; back cables balance the main span.
   const sup=[0,313,561,1181,1411,1600],left=i=>560+i*56,right=i=>1560-i*34;
-  const el=id=>document.getElementById(id),slider=el('load');
+  const el=id=>document.getElementById(id),slider=el('load'),svg=document.querySelector('.scene');
   function sagAt(x,t){
     const k=sup.findIndex((v,i)=>x<=sup[i+1]&&t<=sup[i+1]&&x>=v&&t>=v);
     if(k<0)return 0;
@@ -314,6 +322,17 @@ footer{margin-top:clamp(40px,5vw,64px);font-size:15px;color:#c3d0d3;padding-bott
     if(u>a){a=L-a;u=L-u}
     const b=L-a;
     return 14*8*b*u*(L*L-b*b-u*u)/(L**4)*(L/620)**2;
+  }
+  // Line the slider up with the deck, and keep the truck on the part of the bridge that is on screen.
+  let scale=1;
+  function place(){
+    const b=svg.getBoundingClientRect(),o=svg.parentNode.getBoundingClientRect(),knob=34;
+    scale=b.width/1600;
+    const lo=Math.ceil(Math.max(60,(o.left-b.left+45)/scale)),hi=Math.floor(Math.min(1540,(o.right-b.left-45)/scale));
+    slider.min=lo;slider.max=hi;
+    slider.style.left=b.left-o.left+lo*scale-knob/2+'px';slider.style.width=(hi-lo)*scale+knob+'px';
+    slider.style.top=b.top-o.top+615*scale-5+'px';
+    draw();
   }
   function draw(){
     const t=+slider.value,y=x=>sagAt(x,t),line=o=>'M'+n(161,i=>`${i?'L':''}${i*10} ${(o+y(i*10)).toFixed(1)}`);
@@ -325,17 +344,18 @@ footer{margin-top:clamp(40px,5vw,64px);font-size:15px;color:#c3d0d3;padding-bott
       return `<path stroke-width="${2.5+4.5*main[i]**1.5}" d="M1176 ${112+i*20}L${left(i)} ${616+y(left(i))}"/><path stroke-width="${2.5+4.5*back}" d="M1186 ${112+i*20}L${right(i)} ${616+y(right(i))}"/>`}));
     const tilt=Math.atan2(y(t+40)-y(t-40),80)*57.3;
     el('truck').setAttribute('transform',`translate(${t} ${613+y(t)}) rotate(${tilt.toFixed(2)})`);
+    slider.style.transform=`translateY(${y(t)*scale}px)`;
     const msg=t>561&&t<1181?'The thick cables carry the truck. The back cables tighten to stop the pylon leaning.':t<=561?'The truck is on the approach, so the piers carry it and the cables relax.':t<=1411?'The truck is behind the pylon, on a short, stiff span that barely sags.':'The truck has crossed. It is back on solid ground, so the cables relax.';
     if(el('read').textContent!==msg)el('read').textContent=msg;
   }
   slider.addEventListener('input',draw);
-  const svg=document.querySelector('.scene'),truck=el('truck');
+  const truck=el('truck');
   truck.addEventListener('pointerdown',e=>{truck.setPointerCapture(e.pointerId);e.preventDefault()});
   truck.addEventListener('pointermove',e=>{
     if(!truck.hasPointerCapture(e.pointerId))return;
     const b=svg.getBoundingClientRect();slider.value=(e.clientX-b.left)/b.width*1600;draw();
   });
-  draw();
+  place();addEventListener('resize',place);
   put('piles',n(4,i=>`<path d="M${1102+i*44} 814h22v87h-22z"/>`));
 }
 </script>
