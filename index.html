@@ -141,17 +141,6 @@ html:has(dialog[open]){overflow:hidden}
 .facts{display:grid;grid-template-columns:max-content minmax(0,1fr)}
 .facts dt,.facts dd{margin:0;padding:10px 24px 10px 0;border-top:1px solid var(--sheetline)}
 @media(max-width:700px){.facts{grid-template-columns:minmax(0,1fr)}.facts dt{padding-bottom:0}.facts dd{border:0;padding-top:0}}
-.proj video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:4px;margin-bottom:8px;background:#f3efe6}
-.guide p{margin:0 0 12px;max-width:66ch}.guide a{color:var(--link)}
-.guide ol,.guide ul{margin:0 0 14px;padding-left:24px;max-width:66ch}.guide li{margin-bottom:9px}
-.guide details{border-top:1px solid var(--sheetline)}.guide details:last-child{border-bottom:1px solid var(--sheetline)}
-.guide summary{min-height:50px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:700;cursor:pointer;list-style:none}
-.guide summary::-webkit-details-marker{display:none}
-.guide summary::after{content:"+";font-size:26px;line-height:1;color:var(--link)}.guide details[open] summary::after{content:"−"}
-.guide summary:focus-visible{outline:3px solid var(--link);outline-offset:2px}
-.tbl{overflow-x:auto;margin-bottom:16px}.guide table{border-collapse:collapse;font-size:16px;min-width:460px}
-@media(max-width:700px){.guide table{min-width:0;font-size:15px}}
-.guide th,.guide td{text-align:left;vertical-align:top;padding:8px 14px 8px 0;border-top:1px solid var(--sheetline)}
 .proj .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .small{font-size:15px;color:var(--muted)}
 .wide h3{font-size:42px}
@@ -333,131 +322,8 @@ footer{margin-top:clamp(40px,5vw,64px);font-size:15px;color:#c3d0d3;padding-bott
   <div class="proj">
     <h3>How it works</h3>
     <p>A tower acts like a spring, so it has one rate it likes to sway at. Shaking at that rate makes the sway build up. A weight on a string has its own rate too, set by the length of the string. Match the two, and the weight swings out of step with the tower and pulls against the sway.</p>
-    <h3>Video</h3>
-    <video controls playsinline preload="none" poster="earthquake-building/video/poster.jpg" src="earthquake-building/video/shake_tower_explained.mp4" aria-label="Video explaining the shake tower"></video>
-    <p class="small">The idea and the build in 3 minutes, with captions. Made with Claude (AI), and the voice is AI too.</p>
     <h3>Details</h3>
-    <dl class="facts"><dt>Stage</dt><dd>Simulation and CAD done. The real tower isn’t built yet.</dd><dt>Next</dt><dd>Build it, then measure the sway with the washers swinging and with them taped still</dd><dt>Tower</dt><dd>60 cm tall, with four foam board floors on bendy polystyrene strips</dd><dt>Shake table</dt><dd>Two plywood sheets with rubber balls between them, moving 2 mm each way</dd><dt>Swinging weight</dt><dd>Five M10 washers, about 18 g, on a 70 to 75 mm string</dd><dt>Simulated result</dt><dd>32% less peak sway on average over ten made-up earthquakes, from 22% to 48%</dd><dt>Tools</dt><dd>Python, NumPy, Matplotlib, CAD</dd><dt>Credit</dt><dd>Code, CAD model, video and build guide made with Claude (AI)</dd></dl>
-    <h3>Build guide</h3>
-    <div class="guide">
-<p>How to build a 60 cm tower on a sliding table and answer one question: <strong>does a swinging weight make the tower sway less?</strong> Shake it with the weight swinging, shake it again with the weight taped still, and compare.</p>
-<p>Every size matches the <a href="https://github.com/shabz-create/shabz-create.github.io/tree/main/earthquake-building/cad" target="_blank" rel="noopener">CAD model</a>. The tower hasn’t been built yet, so stiffness, sway and timing are estimates until they’re measured.</p>
-<p><strong>Safety:</strong> have a shop tech or professor look over the design first. Cut with a metal ruler and a sharp knife, away from your fingers, and wear safety glasses to saw.</p>
-<details><summary>1. Parts and pieces</summary>
-<p>The <a href="https://github.com/shabz-create/shabz-create.github.io/blob/main/earthquake-building/materials.md" target="_blank" rel="noopener">materials list</a> has every part to buy and piece to cut.</p>
-<ul>
-<li>Cut all four strips from the same sheet. If one is wider, the tower twists.</li>
-<li>In one end of the string bar, saw a thin slot 21 mm deep, down the middle. It should reach just past the bar’s centre.</li>
-<li>Find two scrap wood blocks at least 40 mm tall and no more than 25 mm deep. They limit how far the table moves.</li>
-</ul>
-</details>
-<details><summary>2. Build the tower</summary>
-<p>“Along the shake” means along the 320 mm side of the bottom sheet.</p>
-<ol>
-<li><strong>Mark the strips.</strong> Tape all four side by side and draw lines across them at 145, 295, 445 and 595 mm from the bottom. These are the undersides of the floors.</li>
-<li><strong>Glue 5 blocks to each strip.</strong> Turn each block so its 15 mm side runs across the strip. Put one flush with the bottom end, and one with its top on each line.</li>
-<li><strong>Glue the string bar</strong> under the centre of one floor. Point its long side across the shake, with the slot opening downward. This is the top floor.</li>
-<li><strong>Glue the floors on.</strong> Lay two strips on edge, one at each side of the floors, with the blocks facing in. Glue each floor onto its blocks, flush with the strips’ outer edges, then add the other two strips. The strips go on two opposite sides only, and their ends finish level with the top floor.</li>
-<li><strong>Check it.</strong> The tower should stand straight, bend easily one way and feel stiff the other way.</li>
-<li><strong>Weigh it</strong> with the phone, in its case, and the two medium elastics. The CAD model estimates 360 g.</li>
-</ol>
-</details>
-<details><summary>3. Build the shake table</summary>
-<ol>
-<li>Glue the foot pads under the corners of the bottom sheet, 5 mm in from the long sides and 6 mm in from the short ends. They keep the sheet from rocking on the elastics.</li>
-<li>Mark four ball spots on the bottom sheet, 90 mm from the centre in both directions.</li>
-<li>Glue the tower to the middle of the top sheet, 55 mm in from every edge. The strips’ wide faces must point along the shake. Let it cool fully.</li>
-<li>Set the balls on their marks and lower the top sheet onto them.</li>
-<li>Loop a large elastic around both sheets on each side, 115 mm from the centre. Run them across the shake. The top should slide and spring back.</li>
-<li>Clamp the ends of the bottom sheet to a heavy table.</li>
-<li>Clamp or glue one scrap block at each end of the bottom sheet, 2 mm from the top sheet. Set the gap with a ruler.</li>
-</ol>
-</details>
-<details><summary>4. Add the phone and weight</summary>
-<p>The design fits an iPhone 16 Plus in a case.</p>
-<ol>
-<li>Lay the phone flat on the top floor with its long side along the shake. It hangs about 7 mm past each end. If it rocks on the camera bump, put folded paper under the low end.</li>
-<li>Hold it down with the two medium elastics, 45 mm each side of the centre. Try to shake it loose by hand before trusting it.</li>
-<li>Work out the number of washers: tower plus phone weight × 0.05 ÷ 3.6 g. At 360 g that’s 5.</li>
-<li>Tie the toothpick across the end of the string and thread the washers on above it. A plain knot would slip through the holes.</li>
-<li>Slide the string into the slot so the <strong>middle of the washers hangs 75 mm below the bar</strong>. Wrap the loose end around the bar and tape it.</li>
-</ol>
-</details>
-<details><summary>5. Tune the weight</summary>
-<ol>
-<li><strong>Tape the washers still</strong>, pulled up against the string bar.</li>
-<li><strong>Time the sway.</strong> Hold the table still, push the top about 2 cm along the shake and let go. Time 10 full swings, three times, and average. Then f = 10 ÷ time. The estimate is about 1.8 swings per second, so 10 swings should take about 5.5 seconds.</li>
-<li><strong>Set the string:</strong> L = 9.81 ÷ (4π²f²), in metres, from the bar to the middle of the washers. At 1.82 swings per second that’s 75 mm. The CAD model shows 70 mm because it leaves the washers out of the timing. In the simulation, anything from 70 to 80 mm works about equally well.</li>
-<li><strong>Measure how fast it calms down.</strong> Record a push in the phyphox app with the washers still taped. Note one peak, A, and the peak 10 swings later, B. Damping = ln(A ÷ B) ÷ (20π). Expect roughly 0.02 to 0.04.</li>
-<li><strong>Set a metronome</strong> to 60 × f beats per minute, about 109. One beat is one full back-and-forth.</li>
-<li><strong>Fine-tune.</strong> Free the washers and do a short shake at the calculated length, then 5 mm shorter and 5 mm longer. Keep whichever sways least.</li>
-</ol>
-</details>
-<details><summary>6. Run the tests</summary>
-<p><strong>Move the table only 2 mm each way.</strong> That’s the gap to the stop blocks. At 1 cm the estimate is 13 to 25 cm of sway, which could permanently bend the strips.</p>
-<ol>
-<li>Open “Acceleration (without g)” in phyphox and set a timed run, so nobody touches the phone during the test.</li>
-<li>Slide the table back and forth on the beat for 15 seconds, just reaching the stops. Stop early if the top sways more than 8 cm.</li>
-<li>Write down the largest y value. On an iPhone, y runs along the long side, which is the shake direction.</li>
-<li>Let the tower go completely still.</li>
-<li>Do 5 runs swinging and 5 taped, taking turns. That way, if the glue loosens over time, it affects both sets equally.</li>
-<li>Film every run from the side, with a ruler behind the top floor.</li>
-</ol>
-<p><strong>Reduction</strong> = (taped − swinging) ÷ taped × 100%, using the averages.</p>
-<p><strong>Sway in metres</strong> = peak ÷ (4π²f²). This includes the 2 mm that the table itself moves.</p>
-</details>
-<details><summary>7. Compare with the simulation</summary>
-<p>Put the measurements into the six numbers at the top of <a href="https://github.com/shabz-create/shabz-create.github.io/blob/main/earthquake-building/compare_test.py" target="_blank" rel="noopener"><code>compare_test.py</code></a> and run it.</p>
-<ul>
-<li><code>SWAY_MASS</code> is about 0.8 × the tower plus phone weight. The top moves the most, so the lower floors count for less.</li>
-<li><code>SHAKE</code> is the distance that the table really moved each way. Check it in the video.</li>
-</ul>
-<p>With the estimates above, it predicts 4.8 cm taped, 0.7 cm swinging and an 85% reduction. With 0.04 damping, that drops to 73%. A real tower should do worse, since nobody shakes a table perfectly on the beat.</p>
-</details>
-<details><summary>If something goes wrong</summary>
-<div class="tbl"><table>
-<thead>
-<tr>
-<th>Problem</th>
-<th>Likely cause</th>
-<th>Fix</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>The weight barely helps</td>
-<td>String is the wrong length</td>
-<td>Time the sway again and reset the string</td>
-</tr>
-<tr>
-<td>Tower sways faster than 2.5 times per second</td>
-<td>Strips are too stiff</td>
-<td>Use thinner or narrower strips</td>
-</tr>
-<tr>
-<td>Tower sways slower than 1.5 times per second, or leans</td>
-<td>Strips are too soft</td>
-<td>Use thicker or wider strips</td>
-</tr>
-<tr>
-<td>Tower twists</td>
-<td>Strips or blocks don’t match</td>
-<td>Check widths and block positions</td>
-</tr>
-<tr>
-<td>Washers spin or hit the bar</td>
-<td>Shaking too hard</td>
-<td>Close the gap at the stop blocks</td>
-</tr>
-<tr>
-<td>Results jump around between runs</td>
-<td>Off the beat, or loose glue</td>
-<td>Practise with the metronome and check every joint</td>
-</tr>
-</tbody>
-</table></div>
-</details>
-</div>
+    <dl class="facts"><dt>Stage</dt><dd>Simulation and CAD done. The real tower isn’t built yet.</dd><dt>Next</dt><dd>Build it, then measure the sway with the washers swinging and with them taped still</dd><dt>Tower</dt><dd>60 cm tall, with four foam board floors on bendy polystyrene strips</dd><dt>Shake table</dt><dd>Two plywood sheets with rubber balls between them, moving 2 mm each way</dd><dt>Swinging weight</dt><dd>Five M10 washers, about 18 g, on a 70 to 75 mm string</dd><dt>Simulated result</dt><dd>32% less peak sway on average over ten made-up earthquakes, from 22% to 48%</dd><dt>Tools</dt><dd>Python, NumPy, Matplotlib, CAD</dd><dt>Credit</dt><dd>Code and CAD model made with Claude (AI)</dd></dl>
     <div class="acts"><a class="btn main" href="https://github.com/shabz-create/shabz-create.github.io/tree/main/earthquake-building" target="_blank" rel="noopener">Code and files on GitHub</a><a class="btn" href="https://github.com/shabz-create/shabz-create.github.io/blob/main/earthquake-building/materials.md" target="_blank" rel="noopener">Materials list</a><a class="btn" href="earthquake-building/cad/earthquake_shake_tower.step" download target="_blank" rel="noopener">Download the CAD file</a></div>
   </div>
   </div>
@@ -599,11 +465,11 @@ footer{margin-top:clamp(40px,5vw,64px);font-size:15px;color:#c3d0d3;padding-bott
     return v}
 
   // The project view opens even if the 3D model can't load.
-  const pv=g('view'),film=pv.querySelector('video');
+  const pv=g('view');
   g('tower-open').addEventListener('click',()=>{pv.showModal();history.pushState({project:1},'');pv.scrollTop=0;pv.querySelector('.proj').scrollTop=0});
   g('view-close').addEventListener('click',()=>pv.close());
   // The browser's Back button closes the project instead of leaving the site.
-  pv.addEventListener('close',()=>{film.pause();if(history.state&&history.state.project)history.back()});
+  pv.addEventListener('close',()=>{if(history.state&&history.state.project)history.back()});
   addEventListener('popstate',()=>{if(pv.open)pv.close()});
 
   async function start(){
