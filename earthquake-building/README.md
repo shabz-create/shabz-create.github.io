@@ -17,7 +17,9 @@ These results come from a computer simulation. No physical tower has been tested
 | [`earthquake_tower.py`](earthquake_tower.py) | The simulation. Makes the two graphs below |
 | [`compare_test.py`](compare_test.py) | Predicts the real tower's sway, to compare with test results |
 | [`materials.md`](materials.md) | Parts to buy and pieces to cut |
+| [`build-guide.md`](build-guide.md) | How to build it, tune it and test it, step by step |
 | [`cad/`](cad) | The 3D model as a STEP file, which most CAD programs open, and a picture of it |
+| [`video/`](video) | A 3-minute video of the idea and the build |
 
 You can also [turn the tower around in 3D](https://shabz-create.github.io/#projects).
 
@@ -66,4 +68,4 @@ The program checks itself each time it runs:
 
 ## Credit
 
-The code and CAD model were made with Claude (AI).
+The code, CAD model, video and build guide were made with Claude (AI).
