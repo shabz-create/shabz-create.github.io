@@ -413,7 +413,7 @@ footer{margin-top:clamp(40px,5vw,64px);font-size:15px;color:#c3d0d3;padding-bott
       return o});
     // sideways shift at height z, as a share of the top: each storey bends in an S and floors stay level
     const share=z=>{let d=0;for(const a of [42,192,342,492]){const u=Math.max(0,Math.min(1,(z-a)/145));d+=u*u*(3-2*u)/4}return d};
-    const v={yaw:-.75,pitch:.3,dist:far,cam,scene,list,canvas,spin:!calm,shake:0,since:0,on:false};
+    const v={yaw:-.75,pitch:.3,dist:far,cam,scene,list,canvas,wait:0,shake:0,since:0,on:false};
     v.size=()=>{const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
     v.pose=(ground,top,swing)=>{
       for(const o of list){
@@ -421,19 +421,19 @@ footer{margin-top:clamp(40px,5vw,64px);font-size:15px;color:#c3d0d3;padding-bott
         else if(!o.hang)o.mesh.position.x=o.z<8?0:o.z<34?ground/2:ground+top*share(o.z)}
       hinge.position.x=ground+top;hinge.rotation.y=swing};
     v.draw=()=>{const c=Math.cos(v.pitch),d=v.dist*Math.max(1,.62/cam.aspect);cam.position.set(Math.sin(v.yaw)*c*d,-Math.cos(v.yaw)*c*d,320+Math.sin(v.pitch)*d);cam.lookAt(0,0,320);ren.render(scene,cam)};
-    let last=0;
-    v.loop=t=>{if(!v.on)return;const dt=Math.min(.05,(t-last)/1000||0);last=t;if(v.spin)v.yaw+=dt*.35;if(v.tick)v.tick(dt);v.draw();requestAnimationFrame(v.loop)};
+    // Turns on its own. Dragging, arrow keys or shaking pause it, and it eases back in a second after they end.
+    const held=new Map();let gap=0,moved=0,last=0,pace=1;
+    v.loop=t=>{if(!v.on)return;const dt=Math.min(.05,(t-last)/1000||0);last=t;if(held.size||v.hold&&v.hold())v.wait=1;if(calm||v.wait>0){v.wait-=dt;pace=0}else{pace+=(1-pace)*Math.min(1,dt*3);v.yaw+=dt*.35*pace}if(v.tick)v.tick(dt);v.draw();requestAnimationFrame(v.loop)};
     v.run=on=>{if(on&&!v.on){v.on=true;v.size();requestAnimationFrame(v.loop)}else if(!on)v.on=false};
     new ResizeObserver(()=>{v.size();v.draw()}).observe(canvas);
-    const held=new Map();let gap=0,moved=0;
-    canvas.addEventListener('pointerdown',e=>{held.set(e.pointerId,[e.clientX,e.clientY]);canvas.setPointerCapture(e.pointerId);v.spin=false;if(held.size===1)moved=0;gap=0});
+    canvas.addEventListener('pointerdown',e=>{held.set(e.pointerId,[e.clientX,e.clientY]);canvas.setPointerCapture(e.pointerId);if(held.size===1)moved=0;gap=0});
     canvas.addEventListener('pointermove',e=>{
       const a=held.get(e.pointerId);if(!a)return;
       const dx=e.clientX-a[0],dy=e.clientY-a[1];held.set(e.pointerId,[e.clientX,e.clientY]);moved+=Math.abs(dx)+Math.abs(dy);
       if(held.size===1){v.yaw-=dx*.009;if(v.free||e.pointerType==='mouse')v.pitch=Math.max(-.15,Math.min(1.35,v.pitch+dy*.007))}
       else if(v.free){const [p,q]=[...held.values()],n=Math.hypot(p[0]-q[0],p[1]-q[1]);if(gap)v.zoom(gap/n);gap=n}});
     const up=e=>{if(held.delete(e.pointerId)&&e.type==='pointerup'&&moved<6&&v.tap)v.tap(e);gap=0};
-    canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',up);
+    canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',up);canvas.addEventListener('lostpointercapture',up);
     v.zoom=k=>{v.dist=Math.max(500,Math.min(2600,v.dist*k))};
     return v}
 
@@ -455,7 +455,7 @@ footer{margin-top:clamp(40px,5vw,64px);font-size:15px;color:#c3d0d3;padding-bott
     g('tower-open').addEventListener('click',()=>{
       dlg.showModal();dlg.scrollTop=0;say('',hint);
       if(!big){
-        big=viewer(g('big'),parts,1750);big.free=true;
+        big=viewer(g('big'),parts,1750);big.free=true;big.hold=shaking;
         big.tick=dt=>{ // 1.9 sways a second; sizes are the design estimates in millimetres
           time+=dt;const swing=g('swing').checked,w=2*Math.PI*1.9*time,goal=shaking()?1:0;
           amp+=(goal-amp)*Math.min(1,dt*2.2);big.mix=(big.mix??1)+((swing?1:0)-(big.mix??1))*Math.min(1,dt*3);
@@ -467,9 +467,9 @@ footer{margin-top:clamp(40px,5vw,64px);font-size:15px;color:#c3d0d3;padding-bott
           if(!hit||info[hit.object.name][1]===lit){light('');say('',hint);return}
           const i=info[hit.object.name];light(i[1]);say(i[1],i[2])};
         g('big').addEventListener('wheel',e=>{e.preventDefault();big.zoom(Math.exp(Math.max(-60,Math.min(60,e.deltaY))*.002))},{passive:false});
-        g('big').addEventListener('keydown',e=>{const k={ArrowLeft:[.12,0],ArrowRight:[-.12,0],ArrowUp:[0,.08],ArrowDown:[0,-.08]}[e.key];if(!k)return;e.preventDefault();big.spin=false;big.yaw+=k[0];big.pitch=Math.max(-.15,Math.min(1.35,big.pitch+k[1]))});
+        g('big').addEventListener('keydown',e=>{const k={ArrowLeft:[.12,0],ArrowRight:[-.12,0],ArrowUp:[0,.08],ArrowDown:[0,-.08]}[e.key];if(!k)return;e.preventDefault();big.wait=1;big.yaw+=k[0];big.pitch=Math.max(-.15,Math.min(1.35,big.pitch+k[1]))});
         g('zin').addEventListener('click',()=>big.zoom(.8));g('zout').addEventListener('click',()=>big.zoom(1.25));
-        g('shake').addEventListener('click',()=>{const on=!shaking();g('shake').setAttribute('aria-pressed',on);g('shake').textContent=on?'Stop':'Shake it';big.spin=false;if(on&&Math.abs(Math.sin(big.yaw))>.35){big.yaw=-.3;big.pitch=.14}});
+        g('shake').addEventListener('click',()=>{const on=!shaking();g('shake').setAttribute('aria-pressed',on);g('shake').textContent=on?'Stop':'Shake it';if(on&&Math.abs(Math.sin(big.yaw))>.35){big.yaw=-.3;big.pitch=.14}});
       }
       light('');big.run(true);go()});
     g('view-close').addEventListener('click',()=>dlg.close());
