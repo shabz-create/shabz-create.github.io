@@ -461,6 +461,7 @@ footer{margin-top:clamp(40px,5vw,64px);font-size:15px;color:#c3d0d3;padding-bott
       else if(v.free){const [p,q]=[...held.values()],n=Math.hypot(p[0]-q[0],p[1]-q[1]);if(gap)v.zoom(gap/n);gap=n}});
     const up=e=>{if(held.delete(e.pointerId)&&e.type==='pointerup'&&moved<6&&v.tap)v.tap(e);gap=0};
     canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',up);canvas.addEventListener('lostpointercapture',up);
+    v.reset=()=>{held.clear();gap=0;pace=1;v.yaw=-.75;v.pitch=.3;v.dist=far;v.wait=0};
     v.zoom=k=>{v.dist=Math.max(500,Math.min(2600,v.dist*k))};
     return v}
 
@@ -509,7 +510,9 @@ footer{margin-top:clamp(40px,5vw,64px);font-size:15px;color:#c3d0d3;padding-bott
       }
       light('');big.run(true);go()};
     g('tower-open').addEventListener('click',open3d);if(dlg.open)open3d();
-    dlg.addEventListener('close',()=>{if(big)big.run(false);if(shaking())g('shake').click();go()});
+    // Leaving the project puts everything back to how it first opens.
+    dlg.addEventListener('close',()=>{if(shaking())g('shake').click();g('swing').checked=true;time=amp=0;
+      if(big){big.run(false);big.mix=1;big.pose(0,0,0);big.reset()}go()});
     window.__tower=()=>({mini,big});
   }
   start().catch(e=>console.warn('3D model not shown:',e.message||e));
