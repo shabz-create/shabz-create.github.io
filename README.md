@@ -1,2 +1,15 @@
-# shabz-create.github.io
-Personal portfolio of Shahbaaz Ahmad Khan, first-year engineering student at Western University. Projects, writing and resume.
+# Portfolio site
+
+Personal site of Shahbaaz Ahmad Khan. One plain HTML page, no build step.
+
+| File | What it is |
+|---|---|
+| `index.html` | All the text, styling and scripts |
+| `resume.pdf`, `resume.png` | The resume. Replace both together, and keep the same names |
+| `tower.json` | Parts of the 3D shake tower, from the CAD file |
+| `three.min.js` | three.js r128, the 3D library (MIT licence) |
+
+To change text: open `index.html`, press the pencil, find the words with Ctrl+F, edit them, then press Commit changes.
+The site updates itself a few minutes later. To undo a change, open History and copy back the older version.
+
+Built with help from Claude (AI).

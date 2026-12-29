@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shahbaaz Ahmad Khan · Engineer &amp; Writer</title>
+<meta name="description" content="Portfolio of Shahbaaz Ahmad Khan, a first-year engineering student at Western University heading for civil engineering.">
+<meta property="og:title" content="Shahbaaz Ahmad Khan">
+<meta property="og:description" content="Portfolio of Shahbaaz Ahmad Khan, a first-year engineering student at Western University heading for civil engineering.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231d2a30'/%3E%3Cpath d='M3 24H29M20 5V24M20 6L5 24M20 10L10 24M20 6L28 24' stroke='%23f0582a' stroke-width='2.6' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Big+Shoulders+Display:wght@900&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --ink:light-dark(#14262d,#eef4f4);
+  --sky:light-dark(#9fd3ea,#0c2036); --sky2:light-dark(#e3f3f7,#28506a);
+  --r1:light-dark(#8badc3,#33566e); --r2:light-dark(#6489a3,#223f55); --r3:light-dark(#bcd6e2,#25455c); --s1:light-dark(#ffffff,#c4d8e6); --s2:light-dark(#cfe0ec,#8aa6ba);
+  --far:light-dark(#9cc9d3,#1b3d4a); --near:light-dark(#6fa9b5,#14313c);
+  --water:light-dark(#2f9fa8,#17606c); --water2:light-dark(#14606f,#0b3642);
+  --sand:light-dark(#e6bd6a,#4a3a1c); --clay:light-dark(#9c4a2b,#5b2a19);
+  --gravel:light-dark(#d3d7d5,#2f393d); --rock:light-dark(#1b2a31,#0c1519);
+  --sheet:light-dark(#ffffff,#1a2a31); --sheetline:light-dark(#c4d3d6,#38505a);
+  --muted:light-dark(#4a5e65,#b0c2c6);
+  --steel:light-dark(#e8481c,#f05a2c); --steeldk:light-dark(#a92f0e,#a8370f);
+  --conc:light-dark(#dfe3e1,#8b999c); --concdk:light-dark(#a3adad,#5c6a6e);
+  --btn:#c63a12; --link:light-dark(#b5330e,#ff9a75);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--rock);color:var(--ink);font:17px/1.55 Barlow,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Big Shoulders Display",Impact,"Arial Narrow",sans-serif;font-weight:900;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(60px,5.9vw,96px);line-height:.94}
+h2{font-size:clamp(46px,5.6vw,68px)}
+h3{font-size:31px}
+p{margin:0}
+a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.in{max-width:1240px;margin:0 auto}
+.band,header,.words{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+
+header{position:sticky;top:0;z-index:5;background:var(--rock);color:#fff;padding-top:env(safe-area-inset-top,0px)}
+header .in{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px}
+header a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+header a:hover{text-decoration:underline;text-underline-offset:5px}
+.logo svg{width:22px;height:22px;margin-right:9px}
+@media(max-width:420px){.logo svg{width:16px;height:16px;margin-right:5px}nav{gap:8px!important}}
+.logo{font-weight:700;font-size:20px;white-space:nowrap}
+nav{display:flex;gap:clamp(11px,2vw,26px);font-size:16px}
+
+.hero{position:relative;background:linear-gradient(var(--sky),var(--sky2) 75%);overflow:hidden}
+.words{position:relative;z-index:1;padding-top:clamp(32px,4vw,56px)}
+.words p{font-size:18px;max-width:52ch;margin:16px 0 22px}
+.words .lead{font-size:clamp(21px,1.9vw,26px);font-weight:700;line-height:1.25;margin:12px 0 0;max-width:34ch;text-wrap:balance}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:8px 20px;border-radius:6px;border:2px solid currentColor;color:inherit;font-weight:600;text-decoration:none;overflow-wrap:anywhere}
+.btn:hover{text-decoration:underline;text-underline-offset:4px}
+.hero .btn{background:var(--sky2)}
+.btn.main,.hero .btn.main{background:var(--btn);border-color:var(--btn);color:#fff}
+.scene{display:block;height:auto;width:900px;margin:-10px 0 -1px calc(50vw - 640px)}
+@media(min-width:700px){.scene{width:max(100%,1100px);margin:-90px 0 -1px min(0px,calc(100vw - 1100px))}}
+@media(min-width:1300px){.scene{width:100%;margin:0 0 -1px}.words{position:absolute;inset:0 0 auto}.words .in>*{max-width:min(39vw,590px)}}
+.scene text{font:600 24px Barlow,Arial,sans-serif;fill:var(--ink)}
+.dim{stroke:var(--ink);stroke-width:2;fill:none}
+
+.drive{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.3fr);gap:6px 24px;align-items:center;padding:18px 0 22px}
+.drive label{font-weight:700;font-size:19px}
+.drive input{width:100%;height:44px;margin:0;accent-color:var(--btn);cursor:grab}
+.drive input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.drive p{font-size:16px;min-height:3.1em}
+@media(max-width:860px){.drive{grid-template-columns:minmax(0,1fr)}}
+#truck{cursor:grab;touch-action:none}
+/* soil layers: each strip uses the drafting symbol for that material */
+.band{padding-bottom:clamp(48px,6vw,84px)}
+.layer{height:64px;margin:0 calc(50% - 50vw) clamp(28px,4vw,48px);display:flex;align-items:center;justify-content:flex-end;padding:0 max(5vw,16px)}
+.layer span{font-size:15px;font-weight:600;padding:3px 12px;background:var(--b)}
+.sand{--b:var(--sand);background:var(--b)}
+.clay{--b:var(--clay);background:var(--b);color:#fff}
+.gravel{--b:var(--gravel);background:var(--b)}
+.rock{--b:var(--rock);background:var(--b);color:#fff}
+.sand .layer{background:radial-gradient(circle,#0005 1.4px,transparent 1.8px) 0 0/16px 14px,radial-gradient(circle,#0004 1.1px,transparent 1.5px) 7px 5px/22px 18px}
+.clay .layer{background:repeating-linear-gradient(90deg,#fff6 0 20px,transparent 20px 34px) 0 12px/100% 2px no-repeat,repeating-linear-gradient(90deg,transparent 0 14px,#fff6 14px 34px) 0 31px/100% 2px no-repeat,repeating-linear-gradient(90deg,#fff6 0 20px,transparent 20px 34px) 0 50px/100% 2px no-repeat}
+.gravel .layer{background:radial-gradient(ellipse 11px 7px,transparent 82%,#7a878a 84% 98%,transparent) 0 0/42px 32px,radial-gradient(ellipse 6px 5px,transparent 76%,#7a878a 80% 98%,transparent) 21px 14px/42px 32px}
+.rock .layer{background:repeating-linear-gradient(90deg,#fff4 0 2px,transparent 2px 64px) 0 0/100% 21px no-repeat,repeating-linear-gradient(90deg,transparent 0 32px,#fff4 32px 34px,transparent 34px 64px) 0 21px/100% 21px no-repeat,repeating-linear-gradient(90deg,#fff4 0 2px,transparent 2px 64px) 0 42px/100% 22px no-repeat,repeating-linear-gradient(#fff4 0 2px,transparent 2px 21px)}
+.sub{font-size:18px;margin:8px 0 28px}
+
+.grid{display:grid;gap:20px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--sheet);color:var(--ink);border-radius:4px;overflow:hidden;display:flex;flex-direction:column}
+.card svg{display:block;width:100%;height:auto;border-bottom:2px solid var(--sheetline)}
+.card div{padding:20px 22px 24px}
+.card p{color:var(--muted);margin:8px 0 14px;max-width:60ch}
+.tag{font-weight:600;font-size:15px;color:var(--link);display:block;margin-bottom:4px}
+.card ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;font-weight:600}
+.wide{grid-column:1/-1;display:grid;grid-template-columns:3fr 2fr;align-items:center}
+.wide svg{border:0;height:100%}
+.wide .stage{padding:0;position:relative;align-self:stretch;min-height:480px;background:linear-gradient(#fff3 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,#fff3 1px,transparent 1px) 0 0/32px 32px,var(--far)}
+.stage .still{position:absolute;inset:0;width:100%;height:100%!important}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+.badge{position:absolute;left:16px;top:16px;background:#1d2a30;color:#fff;font-size:15px;font-weight:600;padding:5px 12px;border-radius:4px;pointer-events:none}
+#tower .btn{margin-top:18px}
+#view{width:min(1100px,96vw)}
+#view .pit{position:relative;height:min(62dvh,620px);background:linear-gradient(#fff3 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,#fff3 1px,transparent 1px) 0 0/40px 40px,var(--far)}
+#view canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#view .zoom{position:absolute;right:14px;bottom:14px;display:grid;gap:8px}
+.zoom .btn{width:46px;padding:0;justify-content:center;font-size:24px;background:var(--sheet)!important}
+#view .under{padding:14px 18px 20px;display:grid;gap:12px}
+#view .acts{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+#view label{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:600;cursor:pointer}
+#view input{width:22px;height:22px;accent-color:var(--btn)}
+#part{min-height:3.2em}#part b{display:block}
+.small{font-size:15px;color:var(--muted)}
+.wide h3{font-size:42px}
+details{margin-top:16px;border-top:2px solid var(--sheetline)}
+summary{font-weight:700;color:var(--link);min-height:44px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:26px;line-height:1}
+details[open] summary::after{content:"−"}
+summary:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+dl{margin:0}dt{font-weight:700}dd{margin:0 0 12px;color:var(--muted)}
+.note{margin-top:22px;font-size:15px}
+@media(max-width:760px){.wide .stage{min-height:400px}#view .pit{height:46dvh}.grid,.wide{grid-template-columns:minmax(0,1fr)}.wide svg{height:auto;border-bottom:2px solid var(--sheetline)}.wide h3{font-size:33px}}
+
+.post{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;align-items:baseline;padding:22px 0;border-top:2px solid #fff6}
+.post h3{font-size:clamp(34px,4vw,50px)}
+.post .btn{margin-top:18px}
+.post p{font-size:19px;max-width:56ch}
+.essay{padding:8px clamp(20px,6vw,72px) 48px}.essay h2{font-size:clamp(40px,6vw,60px)}.essay p{font-size:18px;line-height:1.65;max-width:64ch;margin:18px 0 0}.essay .by{color:var(--muted);font-size:16px;margin-top:8px}
+.post p{margin-top:6px}
+@media(max-width:560px){.post{grid-template-columns:minmax(0,1fr)}header nav{font-size:15px}.logo{font-size:17px}}
+
+.wall{list-style:none;margin:0;padding:0;display:grid;gap:6px;grid-template-columns:repeat(12,minmax(0,1fr))}
+.wall li{background:var(--sheet);padding:26px 20px;font:900 clamp(24px,2.7vw,34px)/1.1 "Big Shoulders Display",Impact,sans-serif;grid-column:span 7}
+.wall li:nth-child(4n+2),.wall li:nth-child(4n+3){grid-column:span 5}
+.wall li:nth-child(4n){grid-column:span 7}
+.wall li:last-child:nth-child(odd){grid-column:1/-1}
+
+button.btn{background:none;font:inherit;font-weight:600;cursor:pointer}
+dialog{width:min(860px,94vw);max-height:92dvh;padding:0;border:0;border-radius:6px;background:var(--sheet);color:var(--ink)}
+dialog::backdrop{background:#000a}
+dialog .bar{position:sticky;top:0;display:flex;flex-wrap:wrap;gap:8px 12px;justify-content:space-between;align-items:center;padding:10px 16px;background:var(--sheet)}
+dialog .bar div{display:flex;gap:10px}
+[hidden]{display:none!important}
+.page{overflow-x:auto}.page img{display:block;width:100%;min-width:660px;height:auto}
+#cvmsg:empty{display:none}#cvmsg{padding:0 16px 10px}
+footer{margin-top:clamp(40px,5vw,64px);font-size:15px;color:#c3d0d3;padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="in">
+    <a class="logo" href="#top"><svg viewBox="-2050 -2050 4100 4100" aria-hidden="true"><path fill="#ff3347" d="M-90 2030l45-863a95 95 0 0 0-111-98l-859 151 116-320a65 65 0 0 0-20-73l-941-762 212-99a65 65 0 0 0 34-79l-186-572 542 115a65 65 0 0 0 73-38l105-247 423 454a65 65 0 0 0 111-57l-204-1052 327 189a65 65 0 0 0 91-27l332-652 332 652a65 65 0 0 0 91 27l327-189-204 1052a65 65 0 0 0 111 57l423-454 105 247a65 65 0 0 0 73 38l542-115-186 572a65 65 0 0 0 34 79l212 99-941 762a65 65 0 0 0-20 73l116 320-859-151a95 95 0 0 0-111 98l45 863z"/></svg>Shahbaaz</a>
+    <nav>
+      <a href="#projects">Projects</a>
+      <a href="#writing">Writing</a>
+      <a href="#beyond">Beyond</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="words"><div class="in">
+    <h1>Shahbaaz Ahmad Khan</h1>
+    <p class="lead">First-year engineering student at Western University who builds things and writes about them.</p>
+    <p>I’m heading for civil engineering, with an interest in AI systems. I like making physical things smarter, and thinking out loud about what I learn along the way.</p>
+    <div class="btns">
+      <a class="btn main" href="#projects">See my projects</a>
+      <a class="btn" href="#writing">Read my writing</a>
+    </div>
+  </div></div>
+
+  <svg class="scene" viewBox="0 0 1600 900" role="img" aria-label="Side view of an orange cable-stayed bridge over a turquoise river, with snowy Rocky Mountains, pines, a few red maples and geese behind it">
+    <defs>
+      <linearGradient id="gw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--water)"/><stop offset="1" style="stop-color:var(--water2)"/></linearGradient>
+    </defs>
+    <!-- northern lights (dark mode only), geese, Rocky Mountains, pines with a few maples -->
+    <g style="fill:light-dark(transparent,#4fe0a0)"><path opacity=".16" d="M680 300C850 120 980 260 1130 150S1420 60 1600 150V250C1440 170 1300 260 1150 270S880 250 680 300Z"/><path opacity=".14" d="M840 360C980 230 1100 330 1260 240S1500 200 1600 240V300C1480 270 1380 320 1260 330S1000 325 840 360Z"/></g>
+    <path fill="none" style="stroke:var(--ink)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M1437 200q8-6 13 3q5-9 13-3M1402 216q8-6 13 3q5-9 13-3M1367 233q8-6 13 3q5-9 13-3M1332 251q8-6 13 3q5-9 13-3M1467 220q8-6 13 3q5-9 13-3M1495 241q8-6 13 3q5-9 13-3"/>
+    <g><path style="fill:var(--r3)" d="M0 640L90 560 170 600 300 530 420 596 540 520 660 575 760 470 870 540 980 440 1090 520 1230 420 1340 510 1460 430 1600 520V700H0Z"/><path style="fill:var(--r1)" d="M230 548L40 700L224 700L242 632L220 600L238 572Z"/><path style="fill:var(--r2)" d="M230 548L410 700L224 700L242 632L220 600L238 572Z"/><path style="fill:var(--s1)" d="M230 548L162 603L184 592L198 613L213 595L220 600L238 572Z"/><path style="fill:var(--s2)" d="M230 548L292 600L270 588L257 612L243 592L220 600L238 572Z"/><path style="fill:var(--r1)" d="M470 520L290 700L464 700L482 619L460 581L478 549Z"/><path style="fill:var(--r2)" d="M470 520L670 700L464 700L482 619L460 581L478 549Z"/><path style="fill:var(--s1)" d="M470 520L405 585L427 572L439 597L454 576L460 581L478 549Z"/><path style="fill:var(--s2)" d="M470 520L538 582L514 567L500 596L484 572L460 581L478 549Z"/><path style="fill:var(--r1)" d="M1570 400L1340 700L1564 700L1582 565L1560 502L1578 448Z"/><path style="fill:var(--r2)" d="M1570 400L1770 700L1564 700L1582 565L1560 502L1578 448Z"/><path style="fill:var(--s1)" d="M1570 400L1487 508L1515 487L1531 529L1549 493L1560 502L1578 448Z"/><path style="fill:var(--s2)" d="M1570 400L1638 503L1614 478L1600 526L1584 487L1560 502L1578 448Z"/><path style="fill:var(--r1)" d="M720 455L500 700L714 700L732 590L710 538L728 494Z"/><path style="fill:var(--r2)" d="M720 455L950 700L714 700L732 590L710 538L728 494Z"/><path style="fill:var(--s1)" d="M720 455L641 543L667 526L683 560L700 531L710 538L728 494Z"/><path style="fill:var(--s2)" d="M720 455L799 539L771 519L754 558L736 526L710 538L728 494Z"/><path style="fill:var(--r1)" d="M1340 365L1070 700L1334 700L1352 549L1330 479L1348 419Z"/><path style="fill:var(--r2)" d="M1340 365L1590 700L1334 700L1352 549L1330 479L1348 419Z"/><path style="fill:var(--s1)" d="M1340 365L1243 486L1275 462L1294 509L1316 469L1330 479L1348 419Z"/><path style="fill:var(--s2)" d="M1340 365L1426 480L1395 452L1378 506L1358 462L1330 479L1348 419Z"/><path style="fill:var(--r1)" d="M1010 330L710 700L1004 700L1022 534L1000 456L1018 389Z"/><path style="fill:var(--r2)" d="M1010 330L1300 700L1004 700L1022 534L1000 456L1018 389Z"/><path style="fill:var(--s1)" d="M1010 330L902 463L938 437L959 489L983 445L1000 456L1018 389Z"/><path style="fill:var(--s2)" d="M1010 330L1109 457L1074 426L1054 485L1030 437L1000 456L1018 389Z"/></g>
+    <g><path fill="#3f7563" d="M0 563l24 48h-11l20 39h-13l18 39h-77l18 -39h-13l20 -39h-11z"/><path fill="#3f7563" d="M38 544l28 55h-12l24 44h-15l21 44h-89l21 -44h-15l24 -44h-12z"/><path fill="#3f7563" d="M80 562l24 48h-11l21 39h-13l18 39h-77l18 -39h-13l21 -39h-11z"/><path fill="#3f7563" d="M118 544l28 55h-12l24 44h-15l21 44h-89l21 -44h-15l24 -44h-12z"/><path fill="#3f7563" d="M151 575l22 43h-10l18 35h-12l16 35h-69l16 -35h-12l18 -35h-10z"/><path fill="#3f7563" d="M189 562l24 49h-11l21 39h-13l18 39h-78l18 -39h-13l21 -39h-11z"/><path fill="#3f7563" d="M228 547l27 54h-12l23 43h-15l20 43h-87l20 -43h-15l23 -43h-12z"/><path fill="#3f7563" d="M259 563l24 48h-11l20 38h-13l18 38h-77l18 -38h-13l20 -38h-11z"/><path fill="#3f7563" d="M291 580l21 42h-9l18 33h-11l16 33h-67l16 -33h-11l18 -33h-9z"/><path fill="#3f7563" d="M333 542l28 56h-13l24 45h-15l21 45h-90l21 -45h-15l24 -45h-13z"/><path fill="#3f7563" d="M373 582l20 41h-9l17 33h-11l15 33h-65l15 -33h-11l17 -33h-9z"/><path fill="#3f7563" d="M409 539l29 57h-13l24 46h-16l22 46h-92l22 -46h-16l24 -46h-13z"/><path fill="#3f7563" d="M449 549l27 53h-12l23 43h-15l20 43h-85l20 -43h-15l23 -43h-12z"/><path fill="#3f7563" d="M489 577l21 43h-10l18 34h-12l16 34h-69l16 -34h-12l18 -34h-10z"/><path fill="#3f7563" d="M519 545l27 55h-12l23 44h-15l21 44h-88l21 -44h-15l23 -44h-12z"/><path fill="#3f7563" d="M550 581l21 41h-9l17 33h-11l15 33h-66l15 -33h-11l17 -33h-9z"/><path fill="#3f7563" d="M583 543l28 56h-13l24 45h-15l21 45h-89l21 -45h-15l24 -45h-13z"/><path fill="#3f7563" d="M622 583l20 41h-9l17 32h-11l15 32h-65l15 -32h-11l17 -32h-9z"/><path fill="#3f7563" d="M659 569l23 46h-10l19 37h-13l17 37h-73l17 -37h-13l19 -37h-10z"/><path fill="#3f7563" d="M698 545l28 55h-12l23 44h-15l21 44h-88l21 -44h-15l23 -44h-12z"/><path fill="#3f7563" d="M736 573l22 44h-10l19 35h-12l17 35h-71l17 -35h-12l19 -35h-10z"/><path fill="#3f7563" d="M770 561l24 49h-11l21 39h-13l18 39h-78l18 -39h-13l21 -39h-11z"/><path fill="#3f7563" d="M810 580l21 42h-9l18 33h-11l16 33h-66l16 -33h-11l18 -33h-9z"/><path fill="#3f7563" d="M850 571l23 45h-10l19 36h-12l17 36h-72l17 -36h-12l19 -36h-10z"/><path fill="#3f7563" d="M888 537l29 58h-13l25 46h-16l22 46h-93l22 -46h-16l25 -46h-13z"/><path fill="#3f7563" d="M931 580l21 41h-9l18 33h-11l16 33h-66l16 -33h-11l18 -33h-9z"/><path fill="#3f7563" d="M965 569l23 46h-10l19 37h-13l17 37h-73l17 -37h-13l19 -37h-10z"/><path fill="#3f7563" d="M998 560l25 49h-11l21 39h-14l18 39h-79l18 -39h-14l21 -39h-11z"/><path fill="#3f7563" d="M1028 581l21 41h-9l18 33h-11l15 33h-66l15 -33h-11l18 -33h-9z"/><path fill="#3f7563" d="M1070 579l21 42h-9l18 34h-12l16 34h-67l16 -34h-12l18 -34h-9z"/><path fill="#3f7563" d="M1101 544l28 55h-12l23 44h-15l21 44h-88l21 -44h-15l23 -44h-12z"/><path fill="#3f7563" d="M1137 581l21 41h-9l18 33h-11l15 33h-66l15 -33h-11l18 -33h-9z"/><path fill="#3f7563" d="M1167 544l28 55h-12l23 44h-15l21 44h-88l21 -44h-15l23 -44h-12z"/><path fill="#3f7563" d="M1197 574l22 44h-10l19 35h-12l16 35h-70l16 -35h-12l19 -35h-10z"/><path fill="#3f7563" d="M1241 541l28 56h-13l24 45h-16l21 45h-90l21 -45h-16l24 -45h-13z"/><path fill="#3f7563" d="M1278 566l23 47h-11l20 37h-13l18 37h-75l18 -37h-13l20 -37h-11z"/><path fill="#3f7563" d="M1319 565l24 47h-11l20 38h-13l18 38h-75l18 -38h-13l20 -38h-11z"/><path fill="#3f7563" d="M1350 557l25 50h-11l21 40h-14l19 40h-80l19 -40h-14l21 -40h-11z"/><path fill="#3f7563" d="M1383 548l27 54h-12l23 43h-15l20 43h-86l20 -43h-15l23 -43h-12z"/><path fill="#3f7563" d="M1417 568l23 46h-10l20 37h-13l17 37h-74l17 -37h-13l20 -37h-10z"/><path fill="#3f7563" d="M1451 568l23 46h-10l20 37h-13l17 37h-74l17 -37h-13l20 -37h-10z"/><path fill="#3f7563" d="M1487 549l27 54h-12l23 43h-15l20 43h-86l20 -43h-15l23 -43h-12z"/><path fill="#3f7563" d="M1518 578l21 42h-10l18 34h-12l16 34h-68l16 -34h-12l18 -34h-10z"/><path fill="#3f7563" d="M1559 579l21 42h-9l18 33h-12l16 33h-67l16 -33h-12l18 -33h-9z"/><path fill="#3f7563" d="M1589 562l24 48h-11l21 39h-13l18 39h-77l18 -39h-13l21 -39h-11z"/><path fill="#24503f" d="M14 602l17 34h-8l15 28h-9l13 28h-55l13 -28h-9l15 -28h-8z"/><path fill="#24503f" d="M54 593l19 38h-9l16 31h-11l14 31h-61l14 -31h-11l16 -31h-9z"/><path fill="#5a3b2a" d="M91 690V646h7V690z"/><path fill="#b3202a" d="M57 659c-18 -24 -4 -48 13 -48c2 -29 46 -29 50 0c22 0 31 29 11 48z"/><path fill="#24503f" d="M141 585l21 41h-9l17 33h-11l15 33h-66l15 -33h-11l17 -33h-9z"/><path fill="#24503f" d="M178 594l19 38h-8l16 30h-10l14 30h-60l14 -30h-10l16 -30h-8z"/><path fill="#24503f" d="M218 609l16 32h-7l14 26h-9l12 26h-51l12 -26h-9l14 -26h-7z"/><path fill="#24503f" d="M261 572l23 46h-10l20 37h-13l17 37h-74l17 -37h-13l20 -37h-10z"/><path fill="#24503f" d="M295 601l17 35h-8l15 28h-10l13 28h-56l13 -28h-10l15 -28h-8z"/><path fill="#5a3b2a" d="M338 690V646h7V690z"/><path fill="#e0a92e" d="M304 659c-18 -24 -4 -48 13 -48c2 -29 46 -29 51 0c22 0 31 29 11 48z"/><path fill="#24503f" d="M378 607l16 33h-7l14 26h-9l12 26h-52l12 -26h-9l14 -26h-7z"/><path fill="#24503f" d="M416 601l17 35h-8l15 28h-10l13 28h-56l13 -28h-10l15 -28h-8z"/><path fill="#24503f" d="M458 608l16 32h-7l14 26h-9l12 26h-51l12 -26h-9l14 -26h-7z"/><path fill="#24503f" d="M502 579l22 44h-10l19 35h-12l16 35h-70l16 -35h-12l19 -35h-10z"/><path fill="#24503f" d="M548 606l17 33h-7l14 26h-9l12 26h-53l12 -26h-9l14 -26h-7z"/><path fill="#5a3b2a" d="M581 690V654h5V690z"/><path fill="#e0a92e" d="M553 665c-14 -20 -4 -40 11 -40c2 -23 38 -23 42 0c18 0 25 23 9 40z"/><path fill="#24503f" d="M625 608l16 32h-7l14 26h-9l12 26h-52l12 -26h-9l14 -26h-7z"/><path fill="#24503f" d="M670 595l19 37h-8l16 30h-10l14 30h-60l14 -30h-10l16 -30h-8z"/><path fill="#24503f" d="M718 604l17 34h-8l14 27h-9l13 27h-54l13 -27h-9l14 -27h-8z"/><path fill="#24503f" d="M767 579l22 44h-10l19 35h-12l16 35h-70l16 -35h-12l19 -35h-10z"/><path fill="#24503f" d="M805 577l22 44h-10l19 35h-12l17 35h-71l17 -35h-12l19 -35h-10z"/><path fill="#5a3b2a" d="M841 690V650h6V690z"/><path fill="#c8321f" d="M810 662c-16 -22 -4 -44 12 -44c2 -26 42 -26 46 0c20 0 28 26 10 44z"/><path fill="#24503f" d="M885 579l22 43h-10l18 35h-12l16 35h-70l16 -35h-12l18 -35h-10z"/><path fill="#24503f" d="M926 582l21 42h-9l18 34h-12l16 34h-67l16 -34h-12l18 -34h-9z"/><path fill="#24503f" d="M965 582l21 42h-10l18 34h-12l16 34h-68l16 -34h-12l18 -34h-10z"/><path fill="#24503f" d="M1005 584l21 42h-9l18 33h-11l16 33h-67l16 -33h-11l18 -33h-9z"/><path fill="#24503f" d="M1051 577l22 44h-10l19 35h-12l17 35h-71l17 -35h-12l19 -35h-10z"/><path fill="#5a3b2a" d="M1084 690V652h6V690z"/><path fill="#b3202a" d="M1055 663c-15 -21 -4 -42 11 -42c2 -25 40 -25 44 0c19 0 27 25 10 42z"/><path fill="#24503f" d="M1124 607l16 33h-7l14 26h-9l12 26h-52l12 -26h-9l14 -26h-7z"/><path fill="#24503f" d="M1166 600l18 35h-8l15 28h-10l13 28h-57l13 -28h-10l15 -28h-8z"/><path fill="#24503f" d="M1212 599l18 36h-8l15 28h-10l13 28h-57l13 -28h-10l15 -28h-8z"/><path fill="#24503f" d="M1261 598l18 36h-8l15 29h-10l14 29h-58l14 -29h-10l15 -29h-8z"/><path fill="#24503f" d="M1300 575l23 45h-10l19 36h-12l17 36h-72l17 -36h-12l19 -36h-10z"/><path fill="#5a3b2a" d="M1333 690V655h5V690z"/><path fill="#c8321f" d="M1306 665c-14 -19 -4 -39 11 -39c2 -23 37 -23 41 0c18 0 25 23 9 39z"/><path fill="#24503f" d="M1372 599l18 36h-8l15 29h-10l13 29h-57l13 -29h-10l15 -29h-8z"/><path fill="#24503f" d="M1412 582l21 42h-10l18 34h-12l16 34h-68l16 -34h-12l18 -34h-10z"/><path fill="#24503f" d="M1448 599l18 36h-8l15 29h-10l13 29h-57l13 -29h-10l15 -29h-8z"/><path fill="#24503f" d="M1496 600l18 35h-8l15 28h-10l13 28h-57l13 -28h-10l15 -28h-8z"/><path fill="#24503f" d="M1531 602l17 34h-8l15 28h-9l13 28h-55l13 -28h-9l15 -28h-8z"/><path fill="#5a3b2a" d="M1573 690V651h6V690z"/><path fill="#b3202a" d="M1543 662c-16 -22 -4 -43 12 -43c2 -26 41 -26 45 0c20 0 28 26 10 43z"/></g>
+    <!-- river -->
+    <rect y="684" width="1600" height="216" fill="url(#gw)"/>
+    <path stroke="#fff" stroke-opacity=".45" stroke-width="3" stroke-linecap="round" d="M330 704h90M470 722h50M760 706h120M930 728h60M1290 706h70M620 742h70"/>
+    <!-- riverbed and banks -->
+    <path style="fill:var(--sand)" d="M0 634H150Q230 650 290 720T520 800Q760 838 1000 822T1330 790Q1410 750 1450 690T1530 634H1600V901H0Z"/>
+    <!-- foundation -->
+    <g id="piles" style="fill:var(--concdk)"></g>
+    <path style="fill:var(--conc)" d="M1090 780H1270V816H1090Z"/><path style="fill:var(--concdk)" d="M1200 780H1270V816H1200Z"/>
+    <!-- side piers -->
+    <g style="fill:var(--conc)"><path d="M548 640h26v168h-26zM1398 640h26v116h-26zM300 640h26v100h-26z"/></g>
+    <g style="fill:var(--concdk)"><path d="M564 640h10v169h-10zM1414 640h10v110h-10zM316 640h10v98h-10z"/></g>
+    <!-- cables, pylon, deck -->
+    <g id="cables" style="stroke:var(--steel)" stroke-width="3"></g>
+    <path style="fill:var(--steel)" d="M1168 90h24l14 530 22 160h-96l22-160z"/>
+    <path style="fill:var(--steeldk)" d="M1182 90h10l14 530 22 160h-32l-10-160z"/>
+    <g id="truck"><rect x="-70" y="-70" width="150" height="76" fill="transparent"/>
+      <rect x="-58" y="-52" width="80" height="42" rx="3" style="fill:light-dark(#0c1840,#14235a);stroke:light-dark(#0e1a40,#c9d5ea)" stroke-width="2"/><path d="M26-42H46L60-26V-10H26Z" style="fill:light-dark(#162757,#223a7d);stroke:light-dark(#0e1a40,#c9d5ea)" stroke-width="2"/><path d="M34-37H44L53-26H34Z" fill="#d9eef2"/><path d="M-58-12H62V-7H-58Z" fill="#14262d"/>
+      <g fill="#14262d"><circle cx="-40" cy="-7" r="8"/><circle cx="-20" cy="-7" r="8"/><circle cx="44" cy="-7" r="8"/></g></g>
+    <path id="slab" style="stroke:var(--conc)" fill="none" stroke-width="14"/><path id="beam" style="stroke:var(--steel)" fill="none" stroke-width="18"/><path id="edge" style="stroke:var(--steeldk)" fill="none" stroke-width="7"/>
+    <g id="rail" style="stroke:var(--ink)" stroke-width="2" fill="none"></g>
+    <!-- drawing labels -->
+    <path class="dim" d="M590 680H1130M602 674l-12 6 12 6M1118 674l12 6-12 6"/>
+    <rect x="800" y="664" width="140" height="32" rx="4" style="fill:var(--sky2)"/><text x="870" y="688" text-anchor="middle">Main span</text>
+    <path class="dim" d="M1196 130H1262"/><text x="1272" y="138">Pylon</text>
+    <path class="dim" d="M1256 862H1300"/><text x="1310" y="870">Piles</text>
+  </svg>
+</div>
+
+<section class="band sand" style="padding-bottom:0" aria-label="Bridge load demo"><div class="in drive">
+  <label for="load">Drive the truck across</label>
+  <input id="load" type="range" min="60" max="1540" value="910">
+  <p><span id="read" aria-live="polite"></span> Simplified model, sag exaggerated.</p>
+</div></section>
+
+<section id="projects" class="band sand"><div class="in">
+  <div class="layer" aria-hidden="true"><span>Sand, 5 m down</span></div>
+  <h2>Projects</h2>
+  <p class="sub">Things I’m designing, building and testing.</p>
+  <div class="grid">
+    <article class="card wide" id="tower">
+      <div class="stage" id="stage"><svg class="still" preserveAspectRatio="xMidYMid meet" viewBox="0 0 600 260" role="img" aria-label="Model tower swaying on a shake table, with a hanging mass at the top that swings the other way">
+        <rect width="600" height="260" style="fill:var(--far)"/>
+        <path d="M240 214L240 170L240 126L240 82L240 38M350 214L350 170L350 126L350 82L350 38M234 170H356M234 126H356M234 82H356M234 38H356" fill="none" style="stroke:var(--ink)" stroke-width="2" stroke-dasharray="7 7" opacity=".55"/>
+        <path d="M240 214L244 170L252 126L262 82L274 38M350 214L354 170L362 126L372 82L384 38M238 170H360M246 126H368M256 82H378M268 38H390" fill="none" style="stroke:var(--steel)" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M329 40L309 68" style="stroke:var(--ink)" stroke-width="3"/><circle cx="307" cy="71" r="13" fill="#14262d"/>
+        <path d="M200 214H390V228H200Z" style="fill:var(--conc)"/><g fill="#14262d"><circle cx="235" cy="235" r="7"/><circle cx="355" cy="235" r="7"/></g>
+        <path d="M0 242H600V260H0Z" style="fill:var(--concdk)"/>
+        <path class="dim" stroke-width="3" d="M130 221H184M142 214l-12 7 12 7M172 214l12 7-12 7M406 221H460M418 214l-12 7 12 7M448 214l12 7-12 7"/>
+        <path class="dim" d="M322 71H424"/><g style="fill:var(--ink);font:600 20px Barlow,Arial"><text x="432" y="78">Swinging mass</text><text x="472" y="228">Shaking</text></g>
+      </svg><canvas id="mini" aria-label="3D model of the shake tower, turning slowly. Drag sideways to spin it." role="img" hidden></canvas><span class="badge" id="badge" hidden>3D model, drag to spin</span></div>
+      <div>
+        <span class="tag">Structures</span>
+        <h3>Earthquake-stabilizing building</h3>
+        <p>A model tower on a shake table, designed to test how much a small swinging mass cuts the sway. It’s at the design stage: the CAD model and a computer simulation are done, and the real tower comes next.</p>
+        <ul><li>Structural dynamics</li><li>CAD</li><li>Python</li></ul>
+        <button class="btn main" id="tower-open" type="button" hidden>Explore in 3D</button>
+        <details><summary>See the plan</summary><dl><dt>Problem</dt><dd>Buildings sway most when the ground shakes at their natural frequency. A mass tuned to that frequency swings out of step and pulls against the sway.</dd><dt>Design</dt><dd>Four floors on bendy plastic strips, a shake table that rolls on rubber balls, five washers on a 70 mm string, and a phone on top to record the motion.</dd><dt>Next</dt><dd>Build it, then measure the sway with the washers swinging and taped still.</dd></dl></details>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<section id="writing" class="band clay"><div class="in">
+  <div class="layer" aria-hidden="true"><span>Clay, 12 m down</span></div>
+  <h2>Writing</h2>
+  <p class="sub">Essays, opinions and lessons learned.</p>
+  <article class="post"><div><h3>Why engineers should write more</h3><p>A lab journal I thought was just for completion marks ended up changing how I see writing and engineering.</p><button class="btn" id="essayopen" type="button">Read the essay</button></div><time datetime="2026-12-28">December 28, 2026</time></article>
+</div></section>
+
+<section id="beyond" class="band gravel"><div class="in">
+  <div class="layer" aria-hidden="true"><span>Gravel, 20 m down</span></div>
+  <h2>Beyond engineering</h2>
+  <p class="sub">The other things I’m into.</p>
+  <ul class="wall"><li>Writing about my interests</li><li>Learning through reading</li><li>Discussing ethics and philosophy</li></ul>
+</div></section>
+
+<section id="contact" class="band rock"><div class="in">
+  <div class="layer" aria-hidden="true"><span>Bedrock, 28 m down</span></div>
+  <h2>Get in touch</h2>
+  <p class="sub">Open to internships, research and interesting collaborations.</p>
+  <div class="btns">
+    <a class="btn main" href="mailto:k.shahbaaz2022@gmail.com">k.shahbaaz2022@gmail.com</a>
+    <a class="btn" href="https://github.com/shabz-create">GitHub</a>
+    <a class="btn" href="https://www.linkedin.com/in/shahbaaz-ahmad-khan-7b2455381">LinkedIn</a>
+    <button class="btn" id="cvopen" type="button">Résumé</button>
+  </div>
+  <footer>© 2026 Shahbaaz Ahmad Khan</footer>
+</div></section>
+</main>
+
+<dialog id="essay" aria-labelledby="essayt">
+  <div class="bar"><strong>Writing</strong><button class="btn" id="essayclose" type="button">Close</button></div>
+  <article class="essay"><h2 id="essayt">Why Engineers Should Write More</h2><p class="by">Shahbaaz Ahmad Khan, December 28, 2026</p>
+    <p>Throughout my childhood, I was always inclined towards expressing myself through writing, whether that came through fantastical stories, thoughts on my own personal interests, poetry or even essays assigned at school. However, only after completing my first semester of engineering at Western University did I realize that the ability to articulate your thoughts on paper goes hand in hand not only with engineering, but with STEM as a whole.</p>
+    <p>This realization came specifically through my year-long design course, ES 1050 – Foundations of Engineering Practice. We recently began one of the major group projects, which requires us to track our progress and experiential learning in an online journal that we submit after every lab. What initially seems like a formality for completion marks, unrelated to the nature of the project, is actually a lot more beneficial and necessary for aspiring engineers.</p>
+    <p>For instance, after my first group meeting, I walked back to my dorm not really remembering anything that was discussed, or even what our project was really about. But once I sat down to write my journal entry, I found myself thinking a lot more clearly about our project’s objectives and constraints. Writing these things out allowed me to develop a much clearer mental map, and it also sparked me to do my own research to share with my group at our next meeting.</p>
+    <p>The mental clarity I was able to gain amidst all the scatter and brain fog from constant content being thrown at me (a feeling I’m sure engineering students are all too familiar with) is what blurred the line for me between my interest in STEM and my interest in literature.</p>
+    <p>The more I thought about it, the more it made complete logical sense. Civil engineers, urban planners, software engineers and more are constantly expressing their ideas and mind mapping through writing. So why is there such a negative sentiment towards writing and literature in the engineering community? I’ve heard more than enough times that my peers would rather write an exam than write an essay. I completely disagree, and I believe that mentality is detrimental to the growth mindset that aspiring engineers need.</p>
+    <p>As engineers, we are hyper-focused on mechanics, structures and so on, and we often forget that the real purpose of our job is to serve people. How can we serve people if we are unable to be human ourselves, and write?</p>
+  </article>
+</dialog>
+
+<dialog id="view" aria-label="Shake tower in 3D">
+  <div class="bar"><strong>Shake tower in 3D</strong><button class="btn" id="view-close" type="button">Close</button></div>
+  <div class="pit"><canvas id="big" tabindex="0" role="img" aria-label="3D model of the shake tower. Drag or use the arrow keys to turn it, tap a part to name it."></canvas>
+    <div class="zoom"><button class="btn" id="zin" type="button" aria-label="Zoom in">+</button><button class="btn" id="zout" type="button" aria-label="Zoom out">−</button></div></div>
+  <div class="under">
+    <p id="part" role="status"></p>
+    <div class="acts"><button class="btn main" id="shake" type="button" aria-pressed="false">Shake it</button><label for="swing"><input type="checkbox" id="swing" checked> Let the mass swing</label></div>
+    <p class="small" id="swaynote">The shaking uses estimated sway, not test results: under 1 cm with the mass swinging, 2.5 to 4.5 cm with it taped still. CAD model made with Claude (AI).</p>
+  </div>
+</dialog>
+
+<dialog id="cv" aria-label="Résumé">
+  <div class="bar"><strong>Résumé</strong><div><a class="btn main" href="resume.pdf" download="Shahbaaz_Khan_Resume.pdf">Download PDF</a><button class="btn" id="cvclose" type="button">Close</button></div></div>
+  <div class="page"><img src="resume.png" width="1445" height="1870" alt="One-page résumé of Shahbaaz Ahmad Khan: education, engineering experience, work experience, leadership, skills and certifications"></div>
+</dialog>
+
+<script>
+{
+  const put=(id,s)=>document.getElementById(id).innerHTML=s;
+  const n=(k,f)=>Array.from({length:k},(_,i)=>f(i)).join('');
+  // Bridge demo. Each span is a simply supported beam with one point load (the truck).
+  // Cable tension follows how far its deck anchor drops; back cables balance the main span.
+  const sup=[0,313,561,1181,1411,1600],left=i=>560+i*56,right=i=>1560-i*34;
+  const el=id=>document.getElementById(id),slider=el('load');
+  function sagAt(x,t){
+    const k=sup.findIndex((v,i)=>x<=sup[i+1]&&t<=sup[i+1]&&x>=v&&t>=v);
+    if(k<0)return 0;
+    const L=sup[k+1]-sup[k];let a=t-sup[k],u=x-sup[k];
+    if(u>a){a=L-a;u=L-u}
+    const b=L-a;
+    return 14*8*b*u*(L*L-b*b-u*u)/(L**4)*(L/620)**2;
+  }
+  function draw(){
+    const t=+slider.value,y=x=>sagAt(x,t),line=o=>'M'+n(161,i=>`${i?'L':''}${i*10} ${(o+y(i*10)).toFixed(1)}`);
+    el('slab').setAttribute('d',line(621));el('beam').setAttribute('d',line(637));el('edge').setAttribute('d',line(644));
+    put('rail',`<path d="${line(602)}"/>`+n(81,i=>`<path d="M${i*20} ${602+y(i*20)}v12"/>`));
+    const main=Array.from({length:10},(_,i)=>y(left(i))/14),top=Math.max(...main);
+    put('cables',n(10,i=>{
+      const back=Math.max(y(right(i))/14,i<4?top*.7:0);
+      return `<path stroke-width="${2.5+4.5*main[i]**1.5}" d="M1176 ${112+i*20}L${left(i)} ${616+y(left(i))}"/><path stroke-width="${2.5+4.5*back}" d="M1186 ${112+i*20}L${right(i)} ${616+y(right(i))}"/>`}));
+    const tilt=Math.atan2(y(t+40)-y(t-40),80)*57.3;
+    el('truck').setAttribute('transform',`translate(${t} ${613+y(t)}) rotate(${tilt.toFixed(2)})`);
+    const msg=t>561&&t<1181?'The thick cables carry the truck. The back cables tighten to stop the pylon leaning.':t<=561?'The truck is on the approach, so the piers carry it and the cables relax.':t<=1411?'The truck is behind the pylon, on a short, stiff span that barely sags.':'The truck has crossed. It is back on solid ground, so the cables relax.';
+    if(el('read').textContent!==msg)el('read').textContent=msg;
+  }
+  slider.addEventListener('input',draw);
+  const svg=document.querySelector('.scene'),truck=el('truck');
+  truck.addEventListener('pointerdown',e=>{truck.setPointerCapture(e.pointerId);e.preventDefault()});
+  truck.addEventListener('pointermove',e=>{
+    if(!truck.hasPointerCapture(e.pointerId))return;
+    const b=svg.getBoundingClientRect();slider.value=(e.clientX-b.left)/b.width*1600;draw();
+  });
+  draw();
+  put('piles',n(4,i=>`<path d="M${1102+i*44} 814h22v87h-22z"/>`));
+}
+</script>
+<script>
+{
+  // résumé: opens on the page for everyone
+  const g=id=>document.getElementById(id),box=g('cv'),essay=g('essay');
+  g('essayopen').addEventListener('click',()=>{essay.showModal();essay.scrollTop=0});
+  g('essayclose').addEventListener('click',()=>essay.close());
+  essay.addEventListener('click',e=>{if(e.target===essay)essay.close()});
+  g('cvopen').addEventListener('click',()=>box.showModal());
+  g('cvclose').addEventListener('click',()=>box.close());
+  box.addEventListener('click',e=>{if(e.target===box)box.close()});
+}
+</script>
+<script>
+{
+  // 3D shake tower. tower.json holds the parts from the CAD file, in millimetres, z up.
+  // If WebGL, three.js or the file is missing, the flat drawing in the card simply stays.
+  const g=id=>document.getElementById(id),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const info={
+    'Bendy strip':['#1f5288','Bendy strips','Four plastic strips, 600 × 15 × 1.5 mm. They bend easily along the shake and stay stiff sideways.'],
+    'Floor':['#f1eee6','Floors','Four foam board floors, 15 × 15 cm, spaced 15 cm apart.'],
+    'Corner block':['#b0814a','Corner blocks','Small wood blocks that give the glue something to hold, since foam board edges are thin.'],
+    'M10 washer':['#8d99a3','Swinging mass','Five M10 washers, about 18 g. That is about 5% of what the tower and phone weigh.'],
+    'Damper string':['#20262b','String','70 mm long, so the washers swing at about the same rate as the tower sways.'],
+    'Toothpick stop':['#d8b06a','Toothpick stop','Keeps the washers on the string.'],
+    'String hanger':['#b0814a','String hanger','A slotted bar that lets the string length be adjusted.'],
+    'iPhone 16 Plus in case':['#1a2026','Phone','Records the shaking at the top with its motion sensor.'],
+    'Screen':['#79a9cc','Phone','Records the shaking at the top with its motion sensor.'],
+    'Phone elastic':['#d3452b','Phone elastics','Hold the phone flat on the top floor.'],
+    'Table elastic':['#d3452b','Table elastics','Pull the moving sheet back to the middle.'],
+    'Moving top sheet':['#cfa870','Moving sheet','6 mm plywood. This is the ground that shakes, about 2 mm each way.'],
+    'Rubber ball':['#d3452b','Rubber balls','Four 30 mm balls that let the top sheet roll.'],
+    'Base sheet':['#b98f58','Base sheet','6 mm plywood, longer than the top so it can be clamped to a table.'],
+    'Foot pad':['#e6dfd0','Foot pads','Stop the base from sliding.']};
+  const load=src=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=no;document.head.append(e)});
+
+  function viewer(canvas,parts,far){
+    const T=THREE,ren=new T.WebGLRenderer({canvas,antialias:true,alpha:true});
+    ren.outputEncoding=T.sRGBEncoding;ren.setPixelRatio(Math.min(devicePixelRatio||1,2));
+    const scene=new T.Scene(),cam=new T.PerspectiveCamera(28,1,50,9000);cam.up.set(0,0,1);
+    scene.add(new T.HemisphereLight(0xffffff,0x9a8f80,.75));
+    const sun=new T.DirectionalLight(0xffffff,.65);sun.position.set(-600,-900,1300);scene.add(sun);
+    const hinge=new T.Group();hinge.position.set(0,0,625);scene.add(hinge);
+    const list=parts.map(q=>{
+      const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(q.v,3));geo.setIndex(q.f);
+      const flat=geo.toNonIndexed();flat.computeVertexNormals();
+      const mesh=new T.Mesh(flat,new T.MeshStandardMaterial({color:new T.Color(info[q.n][0]).convertSRGBToLinear(),roughness:.8,flatShading:true}));
+      mesh.name=q.n;flat.computeBoundingBox();
+      const box=flat.boundingBox,o={mesh,z:(box.min.z+box.max.z)/2,strip:q.n==='Bendy strip',hang:/washer|string$|Toothpick/.test(q.n)};
+      if(o.strip)o.rest=flat.attributes.position.array.slice();
+      else if(!/ball|washer|Damper/.test(q.n))mesh.add(new T.LineSegments(new T.EdgesGeometry(flat,30),new T.LineBasicMaterial({color:0x1a2026,transparent:true,opacity:.45})));
+      if(o.hang){flat.translate(0,0,-625);mesh.children.forEach(c=>c.geometry.translate(0,0,-625));hinge.add(mesh)}else scene.add(mesh);
+      return o});
+    // sideways shift at height z, as a share of the top: each storey bends in an S and floors stay level
+    const share=z=>{let d=0;for(const a of [42,192,342,492]){const u=Math.max(0,Math.min(1,(z-a)/145));d+=u*u*(3-2*u)/4}return d};
+    const v={yaw:-.75,pitch:.3,dist:far,cam,scene,list,canvas,spin:!calm,shake:0,since:0,on:false};
+    v.size=()=>{const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
+    v.pose=(ground,top,swing)=>{
+      for(const o of list){
+        if(o.strip){const p=o.mesh.geometry.attributes.position;for(let i=0;i<p.count;i++)p.array[i*3]=o.rest[i*3]+ground+top*share(o.rest[i*3+2]);p.needsUpdate=true}
+        else if(!o.hang)o.mesh.position.x=o.z<8?0:o.z<34?ground/2:ground+top*share(o.z)}
+      hinge.position.x=ground+top;hinge.rotation.y=swing};
+    v.draw=()=>{const c=Math.cos(v.pitch),d=v.dist*Math.max(1,.62/cam.aspect);cam.position.set(Math.sin(v.yaw)*c*d,-Math.cos(v.yaw)*c*d,320+Math.sin(v.pitch)*d);cam.lookAt(0,0,320);ren.render(scene,cam)};
+    let last=0;
+    v.loop=t=>{if(!v.on)return;const dt=Math.min(.05,(t-last)/1000||0);last=t;if(v.spin)v.yaw+=dt*.35;if(v.tick)v.tick(dt);v.draw();requestAnimationFrame(v.loop)};
+    v.run=on=>{if(on&&!v.on){v.on=true;v.size();requestAnimationFrame(v.loop)}else if(!on)v.on=false};
+    new ResizeObserver(()=>{v.size();v.draw()}).observe(canvas);
+    const held=new Map();let gap=0,moved=0;
+    canvas.addEventListener('pointerdown',e=>{held.set(e.pointerId,[e.clientX,e.clientY]);canvas.setPointerCapture(e.pointerId);v.spin=false;if(held.size===1)moved=0;gap=0});
+    canvas.addEventListener('pointermove',e=>{
+      const a=held.get(e.pointerId);if(!a)return;
+      const dx=e.clientX-a[0],dy=e.clientY-a[1];held.set(e.pointerId,[e.clientX,e.clientY]);moved+=Math.abs(dx)+Math.abs(dy);
+      if(held.size===1){v.yaw-=dx*.009;if(v.free||e.pointerType==='mouse')v.pitch=Math.max(-.15,Math.min(1.35,v.pitch+dy*.007))}
+      else if(v.free){const [p,q]=[...held.values()],n=Math.hypot(p[0]-q[0],p[1]-q[1]);if(gap)v.zoom(gap/n);gap=n}});
+    const up=e=>{if(held.delete(e.pointerId)&&e.type==='pointerup'&&moved<6&&v.tap)v.tap(e);gap=0};
+    canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',up);
+    v.zoom=k=>{v.dist=Math.max(500,Math.min(2600,v.dist*k))};
+    return v}
+
+  async function start(){
+    const parts=await fetch('tower.json').then(r=>{if(!r.ok)throw Error('tower.json');return r.json()});
+    if(!window.THREE)await load('three.min.js').catch(()=>load('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'));
+    parts.push({n:'Screen',v:[-75,-34,653.4,75,-34,653.4,75,34,653.4,-75,34,653.4],f:[0,1,2,0,2,3]});
+    g('mini').hidden=false;
+    let mini;try{mini=viewer(g('mini'),parts,1750)}catch(e){g('mini').hidden=true;throw e}
+    mini.size();mini.draw();
+    document.querySelector('.stage .still').style.display='none';g('badge').hidden=false;g('tower-open').hidden=false;
+    let seen=false;const go=()=>mini.run(seen&&!g('view').open);
+    new IntersectionObserver(x=>{seen=x[0].isIntersecting;go()}).observe(g('mini'));
+
+    const hint='Drag to turn it. Tap any part to see what it is.',dlg=g('view');let big,lit,time=0,amp=0;
+    const say=(a,b)=>{const p=g('part');p.textContent='';if(a){const t=document.createElement('b');t.textContent=a;p.append(t)}p.append(b)};
+    const light=n=>{big.list.forEach(o=>o.mesh.material.emissive.set(n&&info[o.mesh.name][1]===n?0x6a2400:0));lit=n};
+    const shaking=()=>g('shake').getAttribute('aria-pressed')==='true';
+    g('tower-open').addEventListener('click',()=>{
+      dlg.showModal();dlg.scrollTop=0;say('',hint);
+      if(!big){
+        big=viewer(g('big'),parts,1750);big.free=true;
+        big.tick=dt=>{ // 1.9 sways a second; sizes are the design estimates in millimetres
+          time+=dt;const swing=g('swing').checked,w=2*Math.PI*1.9*time,goal=shaking()?1:0;
+          amp+=(goal-amp)*Math.min(1,dt*2.2);big.mix=(big.mix??1)+((swing?1:0)-(big.mix??1))*Math.min(1,dt*3);
+          big.pose(2*amp*Math.sin(w+Math.PI/2),amp*(35-27*big.mix)*Math.sin(w),amp*big.mix*.55*Math.sin(w-Math.PI/2))};
+        big.tap=e=>{
+          const b=g('big').getBoundingClientRect(),ray=new THREE.Raycaster();
+          ray.setFromCamera(new THREE.Vector2((e.clientX-b.left)/b.width*2-1,1-(e.clientY-b.top)/b.height*2),big.cam);
+          const hit=ray.intersectObjects(big.list.map(o=>o.mesh))[0];
+          if(!hit||info[hit.object.name][1]===lit){light('');say('',hint);return}
+          const i=info[hit.object.name];light(i[1]);say(i[1],i[2])};
+        g('big').addEventListener('wheel',e=>{e.preventDefault();big.zoom(Math.exp(Math.max(-60,Math.min(60,e.deltaY))*.002))},{passive:false});
+        g('big').addEventListener('keydown',e=>{const k={ArrowLeft:[.12,0],ArrowRight:[-.12,0],ArrowUp:[0,.08],ArrowDown:[0,-.08]}[e.key];if(!k)return;e.preventDefault();big.spin=false;big.yaw+=k[0];big.pitch=Math.max(-.15,Math.min(1.35,big.pitch+k[1]))});
+        g('zin').addEventListener('click',()=>big.zoom(.8));g('zout').addEventListener('click',()=>big.zoom(1.25));
+        g('shake').addEventListener('click',()=>{const on=!shaking();g('shake').setAttribute('aria-pressed',on);g('shake').textContent=on?'Stop':'Shake it';big.spin=false;if(on&&Math.abs(Math.sin(big.yaw))>.35){big.yaw=-.3;big.pitch=.14}});
+      }
+      light('');big.run(true);go()});
+    g('view-close').addEventListener('click',()=>dlg.close());
+    dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+    dlg.addEventListener('close',()=>{big.run(false);if(shaking())g('shake').click();go()});
+    window.__tower=()=>({mini,big});
+  }
+  start().catch(e=>console.warn('3D model not shown:',e.message||e));
+}
+</script>
+</body>
+</html>
