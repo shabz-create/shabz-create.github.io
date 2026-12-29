@@ -107,9 +107,10 @@ nav{margin-left:auto;display:flex;gap:clamp(11px,2vw,26px);font-size:16px}
 .stage .still{position:absolute;inset:0;width:100%;height:100%!important}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}
 .badge{position:absolute;left:16px;top:16px;background:#1d2a30;color:#fff;font-size:15px;font-weight:600;padding:5px 12px;border-radius:4px;pointer-events:none}
-#tower .btn{margin-top:18px}
+#tower .acts{display:flex;flex-wrap:wrap;gap:10px;padding:18px 0 0}
 #view{width:min(1100px,96vw)}
-#view .pit{position:relative;height:min(62dvh,620px);background:linear-gradient(#fff3 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,#fff3 1px,transparent 1px) 0 0/40px 40px,var(--far)}
+#view .bar{flex-wrap:nowrap}#view .bar .btn{flex:none}
+#view .pit{position:relative;height:min(56dvh,560px);background:linear-gradient(#fff3 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,#fff3 1px,transparent 1px) 0 0/40px 40px,var(--far)}
 #view canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
 #view .zoom{position:absolute;right:14px;bottom:14px;display:grid;gap:8px}
 .zoom .btn{width:46px;padding:0;justify-content:center;font-size:24px;background:var(--sheet)!important}
@@ -118,6 +119,20 @@ nav{margin-left:auto;display:flex;gap:clamp(11px,2vw,26px);font-size:16px}
 #view label{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:600;cursor:pointer}
 #view input{width:22px;height:22px;accent-color:var(--btn)}
 #part{min-height:3.2em}#part b{display:block}
+#view:not(.has3d) .pit,#view:not(.has3d) .turn{display:none}
+.proj{padding:8px 18px 28px}.proj h3{margin:26px 0 12px}
+.proj>p{max-width:66ch}
+.shots{display:grid;gap:22px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.shots figure{margin:0}.shots .full{grid-column:1/-1}
+.shots img,.shots video{display:block;width:100%;height:auto;border-radius:4px;border:1px solid var(--sheetline);background:#fbfbfb}
+.shots video{aspect-ratio:16/9}
+.shots .cad{aspect-ratio:2/1;object-fit:contain}
+.shots a:focus-visible{outline:3px solid var(--link);outline-offset:3px;display:block}
+.shots figcaption{margin-top:8px;font-size:16px;color:var(--muted)}
+.facts{display:grid;grid-template-columns:max-content minmax(0,1fr)}
+.facts dt,.facts dd{margin:0;padding:10px 24px 10px 0;border-top:1px solid var(--sheetline)}
+@media(max-width:700px){.shots{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:minmax(0,1fr)}.facts dt{padding-bottom:0}.facts dd{border:0;padding-top:0}}
+.proj .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .small{font-size:15px;color:var(--muted)}
 .wide h3{font-size:42px}
 details{margin-top:16px;border-top:2px solid var(--sheetline)}
@@ -147,7 +162,7 @@ dl{margin:0}dt{font-weight:700}dd{margin:0 0 12px;color:var(--muted)}
 button.btn{background:none;font:inherit;font-weight:600;cursor:pointer}
 dialog{width:min(860px,94vw);max-height:92dvh;padding:0;border:0;border-radius:6px;background:var(--sheet);color:var(--ink)}
 dialog::backdrop{background:#000a}
-dialog .bar{position:sticky;top:0;display:flex;flex-wrap:wrap;gap:8px 12px;justify-content:space-between;align-items:center;padding:10px 16px;background:var(--sheet)}
+dialog .bar{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:8px 12px;justify-content:space-between;align-items:center;padding:10px 16px;background:var(--sheet)}
 dialog .bar div{display:flex;gap:10px}
 [hidden]{display:none!important}
 .page{overflow-x:auto}.page img{display:block;width:100%;min-width:660px;height:auto}
@@ -244,7 +259,7 @@ footer{margin-top:clamp(40px,5vw,64px);font-size:15px;color:#c3d0d3;padding-bott
         <h3>Earthquake-stabilizing building</h3>
         <p>A model tower on a shake table, designed to test how much a small swinging mass cuts the sway. It’s at the design stage: the CAD model and a computer simulation are done, and the real tower comes next.</p>
         <ul><li>Structural dynamics</li><li>CAD</li><li>Python</li></ul>
-        <button class="btn main" id="tower-open" type="button" hidden>Explore in 3D</button>
+        <div class="acts"><button class="btn main" id="tower-open" type="button">See the full project</button><a class="btn" href="https://github.com/shabz-create/shabz-create.github.io/tree/main/earthquake-building">View on GitHub</a></div>
         <details><summary>See the plan</summary><dl><dt>Problem</dt><dd>Buildings sway most when the ground shakes at their natural frequency. A mass tuned to that frequency swings out of step and pulls against the sway.</dd><dt>Design</dt><dd>Four floors on bendy plastic strips, a shake table that rolls on rubber balls, five washers on a 70 mm string, and a phone on top to record the motion.</dd><dt>Next</dt><dd>Build it, then measure the sway with the washers swinging and taped still.</dd></dl></details>
       </div>
     </article>
@@ -291,14 +306,28 @@ footer{margin-top:clamp(40px,5vw,64px);font-size:15px;color:#c3d0d3;padding-bott
   </article>
 </dialog>
 
-<dialog id="view" aria-label="Shake tower in 3D">
-  <div class="bar"><strong>Shake tower in 3D</strong><button class="btn" id="view-close" type="button">Close</button></div>
+<dialog id="view" aria-label="Earthquake-stabilizing building">
+  <div class="bar"><strong>Earthquake-stabilizing building</strong><button class="btn" id="view-close" type="button">Close</button></div>
   <div class="pit"><canvas id="big" tabindex="0" role="img" aria-label="3D model of the shake tower. Drag or use the arrow keys to turn it, tap a part to name it."></canvas>
     <div class="zoom"><button class="btn" id="zin" type="button" aria-label="Zoom in">+</button><button class="btn" id="zout" type="button" aria-label="Zoom out">−</button></div></div>
-  <div class="under">
+  <div class="under turn">
     <p id="part" role="status"></p>
     <div class="acts"><button class="btn main" id="shake" type="button" aria-pressed="false">Shake it</button><label for="swing"><input type="checkbox" id="swing" checked> Let the mass swing</label></div>
-    <p class="small" id="swaynote">The shaking uses estimated sway, not test results: under 1 cm with the mass swinging, 2.5 to 4.5 cm with it taped still. CAD model made with Claude (AI).</p>
+    <p class="small" id="swaynote">The shaking uses estimated sway, not test results: under 1 cm with the mass swinging, 2.5 to 5 cm with it taped still. CAD model made with Claude (AI).</p>
+  </div>
+  <div class="proj">
+    <h3>How it works</h3>
+    <p>A tower acts like a spring, so it has one rate it likes to sway at. Shaking at that rate makes the sway build up. A weight on a string has its own rate too, set by the length of the string. Match the two, and the weight swings out of step with the tower and pulls against the sway.</p>
+    <h3>Pictures and video</h3>
+    <div class="shots">
+      <figure class="full"><video controls playsinline preload="none" poster="earthquake-building/video/poster.jpg" src="earthquake-building/video/shake_tower_explained.mp4"></video><figcaption>The idea and the build in 3 minutes, with captions. The voice is AI.</figcaption></figure>
+      <figure class="full"><a href="earthquake-building/cad/shake_tower.png"><img class="cad" loading="lazy" width="1280" height="960" src="earthquake-building/cad/shake_tower.png" alt="CAD model of the four-floor tower on its shake table, from an angle and from the side"></a><figcaption>The CAD model, with a phone on top to record the motion and washers hanging below it.</figcaption></figure>
+      <figure><a href="earthquake-building/sway.png"><img loading="lazy" width="1440" height="704" src="earthquake-building/sway.png" alt="Graph of sway over 20 seconds. The largest sway is about 3.9 cm without the damper and 2.6 cm with it"></a><figcaption>One simulated earthquake, with and without the swinging weight.</figcaption></figure>
+      <figure><a href="earthquake-building/tuning.png"><img loading="lazy" width="1440" height="704" src="earthquake-building/tuning.png" alt="Graph of sway against damper tuning. Sway is lowest when the damper frequency is 0.92 of the tower frequency"></a><figcaption>The weight has to be tuned. Too fast or too slow and it does much less.</figcaption></figure>
+    </div>
+    <h3>Details</h3>
+    <dl class="facts"><dt>Stage</dt><dd>Simulation and CAD done. The real tower isn’t built yet.</dd><dt>Tower</dt><dd>60 cm tall, with four foam board floors on bendy polystyrene strips</dd><dt>Shake table</dt><dd>Two plywood sheets with rubber balls between them, moving 2 mm each way</dd><dt>Swinging weight</dt><dd>Five M10 washers, about 18 g, on a 70 to 75 mm string</dd><dt>Simulated result</dt><dd>32% less peak sway on average over ten made-up earthquakes, from 22% to 48%</dd><dt>Tools</dt><dd>Python, NumPy, Matplotlib, CAD</dd><dt>Credit</dt><dd>Code, CAD model and video made with Claude (AI)</dd></dl>
+    <div class="acts"><a class="btn main" href="https://github.com/shabz-create/shabz-create.github.io/tree/main/earthquake-building">Code and files on GitHub</a><a class="btn" href="https://github.com/shabz-create/shabz-create.github.io/blob/main/earthquake-building/materials.md">Materials list</a><a class="btn" href="earthquake-building/cad/earthquake_shake_tower.step" download>Download the CAD file</a></div>
   </div>
 </dialog>
 
@@ -437,6 +466,13 @@ footer{margin-top:clamp(40px,5vw,64px);font-size:15px;color:#c3d0d3;padding-bott
     v.zoom=k=>{v.dist=Math.max(500,Math.min(2600,v.dist*k))};
     return v}
 
+  // The project view opens even if the 3D model can't load.
+  const pv=g('view'),film=pv.querySelector('video');
+  g('tower-open').addEventListener('click',()=>{pv.showModal();pv.scrollTop=0});
+  g('view-close').addEventListener('click',()=>pv.close());
+  pv.addEventListener('click',e=>{if(e.target===pv)pv.close()});
+  pv.addEventListener('close',()=>film.pause());
+
   async function start(){
     const parts=await fetch('tower.json').then(r=>{if(!r.ok)throw Error('tower.json');return r.json()});
     if(!window.THREE)await load('three.min.js').catch(()=>load('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'));
@@ -444,7 +480,7 @@ footer{margin-top:clamp(40px,5vw,64px);font-size:15px;color:#c3d0d3;padding-bott
     g('mini').hidden=false;
     let mini;try{mini=viewer(g('mini'),parts,1750)}catch(e){g('mini').hidden=true;throw e}
     mini.size();mini.draw();
-    document.querySelector('.stage .still').style.display='none';g('badge').hidden=false;g('tower-open').hidden=false;
+    document.querySelector('.stage .still').style.display='none';g('badge').hidden=false;
     let seen=false;const go=()=>mini.run(seen&&!g('view').open);
     new IntersectionObserver(x=>{seen=x[0].isIntersecting;go()}).observe(g('mini'));
 
@@ -452,8 +488,9 @@ footer{margin-top:clamp(40px,5vw,64px);font-size:15px;color:#c3d0d3;padding-bott
     const say=(a,b)=>{const p=g('part');p.textContent='';if(a){const t=document.createElement('b');t.textContent=a;p.append(t)}p.append(b)};
     const light=n=>{big.list.forEach(o=>o.mesh.material.emissive.set(n&&info[o.mesh.name][1]===n?0x6a2400:0));lit=n};
     const shaking=()=>g('shake').getAttribute('aria-pressed')==='true';
-    g('tower-open').addEventListener('click',()=>{
-      dlg.showModal();dlg.scrollTop=0;say('',hint);
+    dlg.classList.add('has3d');
+    const open3d=()=>{
+      say('',hint);
       if(!big){
         big=viewer(g('big'),parts,1750);big.free=true;big.hold=shaking;
         big.tick=dt=>{ // 1.9 sways a second; sizes are the design estimates in millimetres
@@ -466,15 +503,14 @@ footer{margin-top:clamp(40px,5vw,64px);font-size:15px;color:#c3d0d3;padding-bott
           const hit=ray.intersectObjects(big.list.map(o=>o.mesh))[0];
           if(!hit||info[hit.object.name][1]===lit){light('');say('',hint);return}
           const i=info[hit.object.name];light(i[1]);say(i[1],i[2])};
-        g('big').addEventListener('wheel',e=>{e.preventDefault();big.zoom(Math.exp(Math.max(-60,Math.min(60,e.deltaY))*.002))},{passive:false});
+        g('big').addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();big.zoom(Math.exp(Math.max(-60,Math.min(60,e.deltaY))*.002))},{passive:false});
         g('big').addEventListener('keydown',e=>{const k={ArrowLeft:[.12,0],ArrowRight:[-.12,0],ArrowUp:[0,.08],ArrowDown:[0,-.08]}[e.key];if(!k)return;e.preventDefault();big.wait=1;big.yaw+=k[0];big.pitch=Math.max(-.15,Math.min(1.35,big.pitch+k[1]))});
         g('zin').addEventListener('click',()=>big.zoom(.8));g('zout').addEventListener('click',()=>big.zoom(1.25));
         g('shake').addEventListener('click',()=>{const on=!shaking();g('shake').setAttribute('aria-pressed',on);g('shake').textContent=on?'Stop':'Shake it';if(on&&Math.abs(Math.sin(big.yaw))>.35){big.yaw=-.3;big.pitch=.14}});
       }
-      light('');big.run(true);go()});
-    g('view-close').addEventListener('click',()=>dlg.close());
-    dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
-    dlg.addEventListener('close',()=>{big.run(false);if(shaking())g('shake').click();go()});
+      light('');big.run(true);go()};
+    g('tower-open').addEventListener('click',open3d);if(dlg.open)open3d();
+    dlg.addEventListener('close',()=>{if(big)big.run(false);if(shaking())g('shake').click();go()});
     window.__tower=()=>({mini,big});
   }
   start().catch(e=>console.warn('3D model not shown:',e.message||e));
