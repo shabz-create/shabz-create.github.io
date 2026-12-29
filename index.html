@@ -113,7 +113,10 @@ nav{margin-left:auto;display:flex;gap:clamp(11px,2vw,26px);font-size:16px}
 #tower:hover{outline:4px solid var(--btn);outline-offset:0}
 #tower:hover #tower-open{text-decoration:underline;text-underline-offset:4px}
 #tower-open:focus-visible{outline:0}#tower-open:focus-visible::after{outline:4px solid var(--ink);outline-offset:3px}
-#view{width:min(1100px,96vw)}
+/* project view fills the screen; the page behind any open window can't scroll */
+html:has(dialog[open]){overflow:hidden}
+#view{width:100%;max-width:none;height:100dvh;max-height:none;margin:0;border-radius:0;overscroll-behavior:contain}
+#view .bar{padding-top:calc(10px + env(safe-area-inset-top,0px))}
 #view .bar{flex-wrap:nowrap}#view .bar .btn{flex:none}
 #view .pit{position:relative;height:min(56dvh,560px);background:linear-gradient(#fff3 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,#fff3 1px,transparent 1px) 0 0/40px 40px,var(--far)}
 #view canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
@@ -126,12 +129,12 @@ nav{margin-left:auto;display:flex;gap:clamp(11px,2vw,26px);font-size:16px}
 #part{min-height:3.2em}#part b{display:block}
 #view:not(.has3d) .turn{display:none}
 @media(min-width:900px){
-#view.has3d{width:min(1240px,96vw);height:min(92dvh,820px);overflow:hidden}
+#view.has3d{overflow:hidden}
 #view.has3d[open]{display:flex;flex-direction:column}
 .has3d .split{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .has3d .side{display:flex;flex-direction:column;min-height:0;overflow:auto}
 #view.has3d .pit{flex:1;height:auto;min-height:240px}
-.has3d .proj{overflow:auto;padding:0 26px 28px}
+.has3d .proj{overflow:auto;padding:0 clamp(26px,4vw,72px) 40px}
 }
 .proj{padding:8px 18px 28px}.proj h3{margin:26px 0 12px}
 .proj>p{max-width:66ch}
@@ -463,9 +466,11 @@ footer{margin-top:clamp(40px,5vw,64px);font-size:15px;color:#c3d0d3;padding-bott
 
   // The project view opens even if the 3D model can't load.
   const pv=g('view');
-  g('tower-open').addEventListener('click',()=>{pv.showModal();pv.scrollTop=0;pv.querySelector('.proj').scrollTop=0});
+  g('tower-open').addEventListener('click',()=>{pv.showModal();history.pushState({project:1},'');pv.scrollTop=0;pv.querySelector('.proj').scrollTop=0});
   g('view-close').addEventListener('click',()=>pv.close());
-  pv.addEventListener('click',e=>{if(e.target===pv)pv.close()});
+  // The browser's Back button closes the project instead of leaving the site.
+  pv.addEventListener('close',()=>{if(history.state&&history.state.project)history.back()});
+  addEventListener('popstate',()=>{if(pv.open)pv.close()});
 
   async function start(){
     const parts=await fetch('tower.json').then(r=>{if(!r.ok)throw Error('tower.json');return r.json()});
