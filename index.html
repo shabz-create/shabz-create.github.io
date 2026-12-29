@@ -9,6 +9,8 @@
 <meta property="og:description" content="Portfolio of Shahbaaz Ahmad Khan, a first-year engineering student at Western University heading for civil engineering.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231d2a30'/%3E%3Cpath d='M3 24H29M20 5V24M20 6L5 24M20 10L10 24M20 6L28 24' stroke='%23f0582a' stroke-width='2.6' fill='none'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preload" href="tower.json" as="fetch" crossorigin>
+<link rel="preload" href="three.min.js" as="script">
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Big+Shoulders+Display:wght@900&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -104,7 +106,7 @@ nav{margin-left:auto;display:flex;gap:clamp(11px,2vw,26px);font-size:16px}
 .wide{grid-column:1/-1;display:grid;grid-template-columns:3fr 2fr;align-items:center}
 .wide svg{border:0;height:100%}
 .wide .stage{padding:0;position:relative;align-self:stretch;min-height:480px;background:linear-gradient(#fff3 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,#fff3 1px,transparent 1px) 0 0/32px 32px,var(--far)}
-.stage .still{position:absolute;inset:0;width:100%;height:100%!important}
+.stage .still{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fbfbfb}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .badge{position:absolute;left:16px;top:16px;background:#1d2a30;color:#fff;font-size:15px;font-weight:600;padding:5px 12px;border-radius:4px;pointer-events:none}
 #tower{position:relative}#tower-open{margin-top:18px}
@@ -247,16 +249,7 @@ footer{margin-top:clamp(40px,5vw,64px);font-size:15px;color:#c3d0d3;padding-bott
   <p class="sub">Things I’m designing, building and testing.</p>
   <div class="grid">
     <article class="card wide" id="tower">
-      <div class="stage" id="stage"><svg class="still" preserveAspectRatio="xMidYMid meet" viewBox="0 0 600 260" role="img" aria-label="Model tower swaying on a shake table, with a hanging mass at the top that swings the other way">
-        <rect width="600" height="260" style="fill:var(--far)"/>
-        <path d="M240 214L240 170L240 126L240 82L240 38M350 214L350 170L350 126L350 82L350 38M234 170H356M234 126H356M234 82H356M234 38H356" fill="none" style="stroke:var(--ink)" stroke-width="2" stroke-dasharray="7 7" opacity=".55"/>
-        <path d="M240 214L244 170L252 126L262 82L274 38M350 214L354 170L362 126L372 82L384 38M238 170H360M246 126H368M256 82H378M268 38H390" fill="none" style="stroke:var(--steel)" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
-        <path d="M329 40L309 68" style="stroke:var(--ink)" stroke-width="3"/><circle cx="307" cy="71" r="13" fill="#14262d"/>
-        <path d="M200 214H390V228H200Z" style="fill:var(--conc)"/><g fill="#14262d"><circle cx="235" cy="235" r="7"/><circle cx="355" cy="235" r="7"/></g>
-        <path d="M0 242H600V260H0Z" style="fill:var(--concdk)"/>
-        <path class="dim" stroke-width="3" d="M130 221H184M142 214l-12 7 12 7M172 214l12 7-12 7M406 221H460M418 214l-12 7 12 7M448 214l12 7-12 7"/>
-        <path class="dim" d="M322 71H424"/><g style="fill:var(--ink);font:600 20px Barlow,Arial"><text x="432" y="78">Swinging mass</text><text x="472" y="228">Shaking</text></g>
-      </svg><canvas id="mini" aria-label="3D model of the shake tower, turning slowly" role="img" hidden></canvas><span class="badge" id="badge" hidden>3D model, click to explore</span></div>
+      <div class="stage" id="stage"><noscript><img class="still" src="earthquake-building/cad/shake_tower.png" alt="CAD model of the shake tower, from an angle and from the side"></noscript><canvas id="mini" aria-label="3D model of the shake tower, turning slowly" role="img" hidden></canvas><span class="badge" id="badge" hidden>3D model, click to explore</span></div>
       <div>
         <span class="tag">Structures</span>
         <h3>Earthquake-stabilizing building</h3>
@@ -480,7 +473,7 @@ footer{margin-top:clamp(40px,5vw,64px);font-size:15px;color:#c3d0d3;padding-bott
     g('mini').hidden=false;
     let mini;try{mini=viewer(g('mini'),parts,1750)}catch(e){g('mini').hidden=true;throw e}
     mini.size();mini.draw();
-    document.querySelector('.stage .still').style.display='none';g('badge').hidden=false;
+    g('badge').hidden=false;
     let seen=false;const go=()=>mini.run(seen&&!g('view').open);
     new IntersectionObserver(x=>{seen=x[0].isIntersecting;go()}).observe(g('mini'));
 
@@ -515,7 +508,8 @@ footer{margin-top:clamp(40px,5vw,64px);font-size:15px;color:#c3d0d3;padding-bott
       if(big){big.run(false);big.mix=1;big.pose(0,0,0);big.reset()}go()});
     window.__tower=()=>({mini,big});
   }
-  start().catch(e=>console.warn('3D model not shown:',e.message||e));
+  // If the 3D model can't load, show a picture of it instead.
+  start().catch(e=>{console.warn('3D model not shown:',e.message||e);g('stage').insertAdjacentHTML('afterbegin','<img class="still" src="earthquake-building/cad/shake_tower.png" alt="CAD model of the shake tower, from an angle and from the side">')});
 }
 </script>
 </body>
